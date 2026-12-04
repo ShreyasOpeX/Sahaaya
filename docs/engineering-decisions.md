@@ -1,10 +1,10 @@
 # Engineering decision worksheet
 
-**Status** — Phase 1 inventory decisions are implemented. Later lifecycle, checkout and integration sections remain proposals for review.
+**Status** — Phases 1 and 2 are implemented. Checkout, optimized allocation, recovery and event integrations are proposals for review.
 
 ## Deployment and ownership
 
-Run one modular monolith as two stateless replicas behind a load balancer. Both use PostgreSQL as the authority for inventory, reservations, orders, idempotency records and checkout progress. Replica-local state cannot establish ownership. Introduce packages under `com.sahaaya` as behavior arrives: inventory, reservation, checkout, allocation, payment, idempotency, recovery, outbox, events, intelligence, observability, config and common. Keep feature-specific rules with their owning feature.
+Compose currently runs one modular monolith. A later deployment will run two stateless replicas behind a load balancer. Both will use PostgreSQL as the authority for inventory, reservations, orders, idempotency records and checkout progress. Replica-local state cannot establish ownership. Introduce packages under `com.sahaaya` as behavior arrives: inventory, reservation, checkout, allocation, payment, idempotency, recovery, outbox, events, intelligence, observability, config and common. Keep feature-specific rules with their owning feature.
 
 ## Inventory under contention
 
@@ -19,13 +19,13 @@ For each (SKU, node), **initial = available + reserved + sold**. Available inclu
 
 Normalize before entering a Spring-managed transaction. Reject missing or empty carts, more than 100 raw lines, invalid IDs and non-positive quantities. A normalized SKU request and each stored quantity fit a signed 32-bit integer (0 through 2,147,483,647 for counters, 1 through 2,147,483,647 for requests and holds). Java checks duplicate additions with `Math.addExact`. The SQL conservation check widens the first addend to bigint. A guarded transfer cannot overflow the reserved counter because reserved plus the transferable quantity is at most the initial quantity.
 
-Check catalogue membership inside the transaction. A known SKU without inventory has insufficient stock. Plan from the locked positions in ascending SKU and node order. At each node take the lesser of unmet demand and available minus safety stock. Reject any remaining demand before writing. Update the selected rows with a positive-quantity and surplus predicate, require one changed row per transfer, then insert the HELD header and exact ownership lines. One database wall-clock sample after locking and transfers sets creation and the five-minute deadline. Transaction start time would shorten the hold after a lock wait. Domain failures and database failures propagate through the transaction boundary and roll back all writes.
+Check catalogue membership inside the transaction. A known SKU without inventory has insufficient stock. Plan from the locked positions in ascending SKU and node order. At each node take the lesser of unmet demand and available minus safety stock. Reject any remaining demand before writing. Update the selected rows with a positive-quantity and surplus predicate, require one changed row per transfer, then insert the HELD header and exact ownership lines. One database wall-clock sample after locking and transfers sets creation and the five-minute deadline. Transaction start time would shorten the hold after a lock wait. The internal reserve method propagates business rejections. The HTTP write path records terminal planning rejections in the idempotency ledger. Unexpected write failures propagate out of both transaction boundaries.
 
 For L input lines, S distinct SKUs and R candidate rows, normalization costs O(L log S). The Java pass over locked rows costs O(R log S) with the ordered demand map. The query may also sort R rows. The service materializes O(S + R) data and issues one guarded update per selected position. Hot SKUs serialize even when different nodes could supply two baskets. Disjoint SKU sets can proceed independently. Test coverage uses independent PostgreSQL transactions from one application context. Verification through two running replicas is deferred.
 
 **Alternatives.** A Java monitor coordinates threads in one process only. An unlocked read lets competing transactions plan from the same balance. A global inventory lock serializes unrelated SKUs. A Redis lease alone cannot enforce PostgreSQL counters, atomic ownership or rollback when a lease expires mid-write. The database already owns all participating rows and can enforce the complete transaction.
 
-## Phase 1 schema
+## Implemented schema
 
 ```mermaid
 erDiagram
@@ -58,6 +58,19 @@ erDiagram
         text status
         timestamptz created_at
         timestamptz expires_at
+        timestamptz expired_at
+    }
+    idempotency_record {
+        text operation_scope PK
+        varchar idempotency_key PK
+        bytea request_fingerprint
+        text execution_status
+        integer http_status
+        bytea response_body
+        text response_content_type
+        text response_location
+        timestamptz created_at
+        timestamptz completed_at
     }
     reservation_line {
         uuid reservation_id PK,FK
@@ -71,17 +84,39 @@ The service creates at least one line per successful header. PostgreSQL enforces
 
 **Limitations** — Phase 1 capacity is the stock surplus at each SKU-node position. Future operational capacity limits and changes to safety stock while holds exist need review.
 
+## Hybrid persistence
+
+Flyway owns DDL. After migration, Hibernate validates its mappings. A single `JpaTransactionManager` receives the entity manager factory and the same pooled DataSource used by JdbcTemplate. Spring binds that connection to the transaction. Hibernate holds the connection so Spring can prepare the requested READ COMMITTED isolation. The test-only SKU mapping flushes an ORM insert before a JDBC insert referencing that SKU. The test forces rollback and checks both tables in a new transaction.
+
+JDBC owns claims, row locks, stock movement, reservation inserts, expiry selection and transitions. The JPA repository exposes a single read-only fetch query. A lazily mapped, unidirectional one-to-many joins the two immutable entity types by reservation_id. Each line uses an embedded (reservation_id, sku_id, node_id) key. The fetch join retrieves the header, eligibility formula and ordered lines in one statement. A field-only response DTO carries the result to JSON. Each GET opens a fresh read transaction. Write paths never load the mutable database rows into a Hibernate persistence context. Open Session in View, the second-level cache and query cache are disabled.
+
+## Synchronous reservation idempotency
+
+The composite primary key is (operation_scope, idempotency_key). The assessment uses a global CREATE_RESERVATION scope, a case-sensitive key and permanent retention. Scope by authenticated caller in production. The key ledger grows with every distinct terminal attempt, including failures. Maintaining replay across a future schema or endpoint change requires retaining these bytes and compatible fingerprint semantics.
+
+Normalize up to 100 raw lines with the Phase 1 checked aggregation. In ascending SKU order, encode each positive SKU as a big-endian signed 64-bit integer followed by its total quantity as a big-endian signed 32-bit integer. Fixed widths give each ordered cart one unambiguous byte sequence. Persist the 32-byte SHA-256 digest. JSON formatting, duplicate representation and input order do not affect identity.
+
+One READ COMMITTED transaction inserts the claim using ON CONFLICT DO NOTHING. A unique-index conflict waits for the owner. If the owner rolls back, the waiter can insert. If the owner commits, a separate SELECT gets a fresh statement snapshot and reads its completed result. Equal digests replay the recorded HTTP status, bytea body, content type and optional Location. A different digest returns IDEMPOTENCY_KEY_CONFLICT and leaves the original record intact. A client timeout may hide a commit. Repeating the request resolves that ambiguity.
+
+The owner verifies catalogue membership and prepares the entire plan under inventory row locks. Only UNKNOWN_SKU and OUT_OF_STOCK rejections from this planning step become terminal HTTP results. The owner otherwise transfers stock, inserts the header and ownership lines, serializes the creation DTO, and updates its sole IN_PROGRESS record to COMPLETED. Serialization, guarded updates and commit can all fail. Exceptions roll the claim and all business writes back together. The HTTP layer receives the result after commit. Malformed input and invalid keys fail before ownership. Transient infrastructure errors never become permanent business results.
+
+A single short transaction is practical here because every effect is local to PostgreSQL. It also holds a connection and may block competing writers during a hot-key or hot-SKU wait. A payment provider cannot participate in that commit. Phase 3 needs durable checkout steps, external call identity and reconciliation of unknown outcomes before retry or compensation.
+
 ## Reservation ownership and expiration
 
-Phase 1 stores the deadline but has no expiry worker or public write API. Repeating the internal service call can create a second reservation. Phase 2 review should settle key scope and retention, the in-flight replay contract, expiry sweep frequency, batch size, and how clients observe a hold between its deadline and physical release.
+The database stamps a new hold after inventory locking. V2 preserves V1 HELD rows, keeps the original positive lifetime constraint and permits exactly two state shapes. HELD has a null expired_at. EXPIRED has an expired_at at or after expires_at. A partial index on (expires_at, id) covers HELD candidates.
 
-POST /reservations creates a five-minute hold using a PostgreSQL deadline. A periodic worker on either replica claims due active reservations in small batches, skipping locked candidates. Under the reservation row lock, check state and database wall time again. For an active hold at or beyond its deadline, mark expired and return its reserved units to available atomically. For checkout, require active and strictly before deadline at claim time, then transition to checking out. Exactly one transition wins. Ordinary expiration only owns active carts. Payment reconciliation retains its holds until a definitive outcome or explicit compensation.
+Each fixed-delay invocation processes at most 100 reservations by default. Every iteration calls a transactional processor on a separate Spring bean. Its single ordered selection takes one due HELD row FOR UPDATE SKIP LOCKED. PostgreSQL statement_timestamp() gives that selection one indexed cutoff. The processor then locks the inventory positions referenced by the immutable ownership lines, in ascending (sku_id, node_id) order. Each guarded transfer restores exactly the owned quantity at its original node and requires one affected row. A final guarded HELD-to-EXPIRED transition records PostgreSQL wall time. One commit releases both stock and ownership. Historical lines remain queryable. A failed release or transition rolls back the entire reservation. The scheduler logs the failure and ends the sweep. The next fixed delay bounds retries, though a repeatedly failing oldest reservation can delay later work and requires investigation.
 
-**Review** — Agree on expiry sweep lag and the escalation time for a prolonged unknown payment. An inline deadline check protects checkout even between sweeps.
+All operations on an existing reservation acquire its header lock first, then affected inventory rows in canonical order. Creation locks stock first and inserts a new unique header. A future checkout claim must lock the existing reservation row and recheck HELD and database time under that lock. GET reports eligibility as `status = 'HELD' AND expires_at > statement_timestamp()` against the same statement snapshot as its lines. A due HELD row remains physically reserved and ineligible while waiting for release. Sweep backlog, locks and scheduler downtime can increase that lag.
+
+## Verification boundary
+
+Failsafe runs on disposable PostgreSQL 16.13 databases. The concurrency tests coordinate independent connections from one application context. The in-flight HTTP test holds a target inventory row, observes the winner waiting on that lock, then checks PostgreSQL's blocking graph for the duplicate waiting on the winner's key. Failure triggers observe actual stock writes before raising. Independent SQL reconciles every reserved counter against HELD ownership, checks conservation and safety stock, audits successful response references and line quantities, and rejects incomplete claims. HTTP tests check replayed bytes and headers. Hibernate statistics check that a fresh GET takes one prepared statement after a JDBC expiration. The scheduler test shortens the hold and observes release using SQL alone. Multi-process deployment and provider crash recovery belong to later evaluation.
 
 ## Checkout, uncertain payment and restart
 
-POST /checkout confirms reservation ownership, charges payment, finalizes fulfilment allocation, then confirms the order. Propose a durable saga with short transactions.
+The proposed Phase 3 checkout contract will claim a reservation, coordinate payment and record the order using a durable saga with short transactions. Review destination fields, authenticated ownership, checkout key scope and replay horizon, provider lookup semantics and recovery ownership before implementation.
 
 1. Claim the reservation and save the saga step, amount, currency, payment intent, selected provider and stable provider charge key before any external call. Commit and release database locks.
 2. Call the provider outside the transaction. The simulator should produce 15% declines and 5% unknown timeout outcomes on first logical charges. Repeated calls with the same key must refer to the same operation. A definitive decline releases stock once. A timeout persists an unresolved intent and schedules a status lookup. Retain stock while the result is unknown.
@@ -91,14 +126,6 @@ POST /checkout confirms reservation ownership, charges payment, finalizes fulfil
 After kill -9, a survivor scans due nonterminal work, atomically claims a time-limited database lease and increments its ownership generation. Guard writes by generation and expected step so an old worker cannot finalize. A crash after sending a charge and before recording its reply looks identical to a lost request. Query the persisted provider and key, retry with the same key only under the provider's deduplication contract, and keep an unresolved result pending. Apply the same procedure to refunds. Never switch provider for an unresolved intent.
 
 **Review** — Confirm provider lookup, deduplication retention and authoritative negative lookup semantics. If a provider cannot resolve an outcome within its retention window, surface it for operator reconciliation. Compare polling with signed provider callbacks plus a polling fallback.
-
-## Write idempotency
-
-Require an Idempotency-Key on every business write. Propose a unique key scoped to client and operation. Fingerprint the validated canonical payload and relevant path parameters with SHA-256. Specify normalization for numeric fields, omitted defaults and line ordering. Reject reuse with a different fingerprint as a conflict.
-
-Create the record transactionally with the mutation or saga start. Database uniqueness arbitrates concurrent submissions. A matching terminal record returns its original HTTP status, content type and body, including recorded business failures. For matching in-flight requests, briefly wait or return a retryable in-progress conflict with the same operation ID and Retry-After. Do not mark that interim response terminal. Commit the terminal response alongside the final business transition. Recovery resumes the linked saga, including provider lookup, before publishing a final result.
-
-**Review** — Set the client retry horizon and retention for terminal keys. Keep unresolved keys for the lifetime of the operation. Decide whether duplicate basket lines are equivalent for fingerprinting.
 
 ## Allocation before and after payment
 

@@ -14,7 +14,19 @@ spring:
   flyway:
     enabled: true
   jackson:
+    deserialization:
+      accept-float-as-int: false
+      fail-on-trailing-tokens: true
     time-zone: UTC
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      hibernate.cache.use_second_level_cache: false
+      hibernate.cache.use_query_cache: false
+      hibernate.connection.handling_mode: DELAYED_ACQUISITION_AND_HOLD
   lifecycle:
     timeout-per-shutdown-phase: 20s
 
