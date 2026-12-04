@@ -2,7 +2,13 @@
 
 Sahaaya is a general-purpose retail inventory reservation and fulfilment engine. Its demonstration scenario is the responsible distribution of essential goods during demand surges.
 
-**Phase 0** provides a Spring MVC application, a JDBC connection to PostgreSQL 16, Flyway startup and Actuator health probes. The local stack runs one instance. Flyway can create its history table. Business tables, write endpoints and evaluation workloads begin in later phases.
+**Phase 1** provides an internal inventory reservation service backed by PostgreSQL 16. Flyway V1 creates the catalogue, fulfilment nodes, inventory positions, reservation headers and node-specific holds. The local stack runs one application instance and exposes Actuator health. Database integration tests provision their own inventory.
+
+## Reserve inventory internally
+
+`ReservationService.reserve` accepts 1–100 cart lines with positive SKU IDs and integer quantities. Duplicate SKUs share a limit of 2,147,483,647 units per SKU per cart. A call locks the pre-provisioned positions in SKU and node order, preserves each node's safety stock, and commits the entire basket or rolls it back. The result contains a UUID, database timestamps five minutes apart and the exact quantities held at each node. `ReservationRepository.find` reads that result by UUID.
+
+Each invocation starts a new logical reservation. Callers must treat an ambiguous commit as unresolved. HTTP writes, replay protection and automatic release at expiry belong to Phase 2. Until then a committed HELD reservation retains its inventory beyond the recorded deadline. Phase 4 will optimize the initial feasible allocation. [Schema and engineering decisions](docs/engineering-decisions.md)
 
 ## Start the local stack
 
@@ -58,8 +64,8 @@ Keep the application a package-by-feature modular monolith. Two future stateless
 | Phase | Scope |
 | --- | --- |
 | 0 | Application, PostgreSQL, health checks, build and review worksheet |
-| 1 | Review invariants and schema, introduce business migrations |
-| Later | Atomic reservations, idempotency and expiry, then checkout, reconciliation, allocation and crash recovery |
+| 1 | Inventory schema, atomic multi-SKU holds, deterministic provisional allocation and PostgreSQL concurrency tests |
+| Later | Idempotent HTTP reservations and expiry, then checkout, reconciliation, optimized allocation and crash recovery |
 | Evaluation and integrations | Two replicas, NGINX, payment simulator, outbox and Kafka in KRaft mode, k6, invariant checks and optional read-only Spring AI with Ollama |
 
 The engineering worksheet records proposals and outstanding decisions. The harness brief describes future evaluation responsibilities. [Decision worksheet](docs/engineering-decisions.md) · [Harness brief](harness/README.md)

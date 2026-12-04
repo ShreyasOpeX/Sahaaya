@@ -1,6 +1,6 @@
 # Engineering decision worksheet
 
-**Status** — proposals for review before Phase 1. The implemented foundation consists of one Spring Boot process, PostgreSQL and health probes. The scenarios below describe future behavior and acceptance tests.
+**Status** — Phase 1 inventory decisions are implemented. Later lifecycle, checkout and integration sections remain proposals for review.
 
 ## Deployment and ownership
 
@@ -15,11 +15,65 @@ For each (SKU, node), **initial = available + reserved + sold**. Available inclu
 | Lock affected rows with SELECT FOR UPDATE, validate, then write | Can inspect several balances and capacity together | More reads and time waiting on popular rows |
 | Guard each atomic update with the availability predicate and require one affected row | Fewer database round trips for a predetermined plan | A late miss rolls back earlier line updates and may require replanning |
 
-Propose the first approach for the initial multi-line implementation. Use the same acquisition order for every writer: claim the workflow/reservation first, lock affected capacity rows by node ID, then inventory rows by (SKU ID, node ID) ascending. Include both sides of any transfer. Keep candidate search outside the transaction and revalidate after locking. Disjoint baskets can proceed concurrently. Hot SKUs still serialize. Measure lock waits, deadlocks and aborted baskets before switching strategies.
+**Implemented choice.** Use PostgreSQL READ COMMITTED and lock every candidate inventory row with `ORDER BY i.sku_id, i.node_id FOR UPDATE OF i`. SKU IDs, node IDs and the membership of the candidate set are stable during reservation processing. Warehouse and store rows, the SKU catalogue and inventory positions are provisioned in advance. Replenishment, physical-store sales and catalogue mutation are outside this phase. The query waits for conflicting writers, reads their committed balances after the wait, and holds all locks through commit. With fixed keys there are no newly eligible rows to discover or acquire out of order. Every reserving transaction sees an authoritative balance for each row it may update. A later feature that creates candidate rows during reservation processing must revisit this argument.
 
-**Review** — Is capacity a per-window unit budget or a limit on simultaneous shipments? Can replenishment or safety-stock increases occur while holds exist?
+Normalize before entering a Spring-managed transaction. Reject missing or empty carts, more than 100 raw lines, invalid IDs and non-positive quantities. A normalized SKU request and each stored quantity fit a signed 32-bit integer (0 through 2,147,483,647 for counters, 1 through 2,147,483,647 for requests and holds). Java checks duplicate additions with `Math.addExact`. The SQL conservation check widens the first addend to bigint. A guarded transfer cannot overflow the reserved counter because reserved plus the transferable quantity is at most the initial quantity.
+
+Check catalogue membership inside the transaction. A known SKU without inventory has insufficient stock. Plan from the locked positions in ascending SKU and node order. At each node take the lesser of unmet demand and available minus safety stock. Reject any remaining demand before writing. Update the selected rows with a positive-quantity and surplus predicate, require one changed row per transfer, then insert the HELD header and exact ownership lines. One database wall-clock sample after locking and transfers sets creation and the five-minute deadline. Transaction start time would shorten the hold after a lock wait. Domain failures and database failures propagate through the transaction boundary and roll back all writes.
+
+For L input lines, S distinct SKUs and R candidate rows, normalization costs O(L log S). The Java pass over locked rows costs O(R log S) with the ordered demand map. The query may also sort R rows. The service materializes O(S + R) data and issues one guarded update per selected position. Hot SKUs serialize even when different nodes could supply two baskets. Disjoint SKU sets can proceed independently. Test coverage uses independent PostgreSQL transactions from one application context. Verification through two running replicas is deferred.
+
+**Alternatives.** A Java monitor coordinates threads in one process only. An unlocked read lets competing transactions plan from the same balance. A global inventory lock serializes unrelated SKUs. A Redis lease alone cannot enforce PostgreSQL counters, atomic ownership or rollback when a lease expires mid-write. The database already owns all participating rows and can enforce the complete transaction.
+
+## Phase 1 schema
+
+```mermaid
+erDiagram
+    sku ||--o{ inventory : stocks
+    fulfilment_node ||--o{ inventory : holds
+    inventory ||--o{ reservation_line : supplies
+    reservation ||--|{ reservation_line : contains
+    sku {
+        bigint id PK
+        text code UK
+        text name
+    }
+    fulfilment_node {
+        bigint id PK
+        text code UK
+        text name
+        text type
+    }
+    inventory {
+        bigint sku_id PK,FK
+        bigint node_id PK,FK
+        integer initial_quantity
+        integer available_quantity
+        integer reserved_quantity
+        integer sold_quantity
+        integer safety_stock
+    }
+    reservation {
+        uuid id PK
+        text status
+        timestamptz created_at
+        timestamptz expires_at
+    }
+    reservation_line {
+        uuid reservation_id PK,FK
+        bigint sku_id PK,FK
+        bigint node_id PK,FK
+        integer quantity
+    }
+```
+
+The service creates at least one line per successful header. PostgreSQL enforces the line-to-header reference and the composite line-to-position reference. The test-side checker independently reconciles each reserved counter to the sum of HELD quantities.
+
+**Limitations** — Phase 1 capacity is the stock surplus at each SKU-node position. Future operational capacity limits and changes to safety stock while holds exist need review.
 
 ## Reservation ownership and expiration
+
+Phase 1 stores the deadline but has no expiry worker or public write API. Repeating the internal service call can create a second reservation. Phase 2 review should settle key scope and retention, the in-flight replay contract, expiry sweep frequency, batch size, and how clients observe a hold between its deadline and physical release.
 
 POST /reservations creates a five-minute hold using a PostgreSQL deadline. A periodic worker on either replica claims due active reservations in small batches, skipping locked candidates. Under the reservation row lock, check state and database wall time again. For an active hold at or beyond its deadline, mark expired and return its reserved units to available atomically. For checkout, require active and strictly before deadline at claim time, then transition to checking out. Exactly one transition wins. Ordinary expiration only owns active carts. Payment reconciliation retains its holds until a definitive outcome or explicit compensation.
 
@@ -48,13 +102,13 @@ Create the record transactionally with the mutation or saga start. Database uniq
 
 ## Allocation before and after payment
 
-Assume one shipment per origin node. Compare feasible plans lexicographically by distinct shipping nodes, total origin-to-destination distance (once per shipment), then the sorted (node ID, SKU ID, quantity) assignment. Enforce exact requested quantities, remaining node capacity and protected safety stock.
+One selected origin node counts as one shipment. Total distance sums origin-to-destination distance once per selected node. Phase 1's node-order plan establishes feasibility only. The proposed Phase 4 optimizer compares feasible plans lexicographically by distinct shipping nodes, total distance, then the sorted (node ID, SKU ID, quantity) assignment. Future finalization must retain the feasible hold or transfer it atomically.
 
 Seed the search with a quantity-aware greedy plan: repeatedly select the node covering the most remaining units within its capacity, breaking ties by distance and stable ID. A greedy dead end is inconclusive. Explore alternative node subsets and feasible quantity assignments with bounded branch-and-bound. Prune only when infeasibility or a valid lower bound rules out improvement. Use a deterministic state-expansion budget. On exhaustion, return the best feasible incumbent with a bound-reached flag and diagnostics. With no incumbent, report search exhaustion separately from proven infeasibility.
 
 Before payment, reserve specific node quantities and capacity under the reservation ID. After payment the existing plan remains a feasible fallback under the fixed-capacity assumption. For a better plan, lock the union of nodes and inventory in canonical order. Spend only this reservation's existing holds plus newly validated free surplus. Transfer quantity and capacity deltas and finalize in a single transaction. A failed transfer rolls back all changes and preserves the original holds. Never spend another reservation's units.
 
-**Review** — Confirm distance per shipment versus quantity-weighted distance, capacity lifetime, tie ordering and search budget. Benchmark small instances against exhaustive enumeration.
+**Review** — Confirm capacity lifetime, tie ordering and search budget. Benchmark small instances against exhaustive enumeration.
 
 ## Committed events and optional intelligence
 
