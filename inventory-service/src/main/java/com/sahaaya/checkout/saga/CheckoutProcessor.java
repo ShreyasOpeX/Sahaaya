@@ -12,11 +12,13 @@ public class CheckoutProcessor {
     private final SagaLeases leases;
     private final SagaTransitions transitions;
     private final PaymentClient provider;
+    private final AllocationService planner;
 
-    public CheckoutProcessor(SagaLeases leases, SagaTransitions transitions, PaymentClient provider) {
+    public CheckoutProcessor(SagaLeases leases, SagaTransitions transitions, PaymentClient provider, AllocationService planner) {
         this.leases = leases;
         this.transitions = transitions;
         this.provider = provider;
+        this.planner = planner;
     }
 
     public boolean processOne() {
@@ -25,7 +27,7 @@ public class CheckoutProcessor {
         var work = candidate.get();
         try {
             switch (work.state()) {
-                case PAYMENT_PAID -> transitions.confirm(work);
+                case PAYMENT_PAID -> transitions.confirm(work, planner.propose(work));
                 case PAYMENT_PENDING, PAYMENT_UNKNOWN, REFUND_PENDING, REFUND_UNKNOWN -> {
                     boolean refund = work.state() == SagaWork.State.REFUND_PENDING || work.state() == SagaWork.State.REFUND_UNKNOWN;
                     boolean reconcile = work.state() == SagaWork.State.PAYMENT_UNKNOWN || work.state() == SagaWork.State.REFUND_UNKNOWN;

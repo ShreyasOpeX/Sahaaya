@@ -48,3 +48,27 @@ management:
           include: livenessState
         readiness:
           include: readinessState,db
+
+sahaaya:
+  worker:
+    identity: ${SAHAAYA_WORKER_IDENTITY:${random.uuid}}
+  reservation:
+    lifetime: 5m
+  expiry:
+    enabled: true
+    interval: PT1S
+    max-per-sweep: 100
+  checkout:
+    wait: PT3S
+    worker-enabled: true
+    interval: PT0.1S
+    batch: 8
+    lease: PT15S
+    backoff: PT0.25S
+    max-backoff: PT30S
+  payment:
+    url: ${SAHAAYA_PAYMENT_URL:http://localhost:8090}
+    connect-timeout: PT0.5S
+    response-timeout: PT0.8S
+  allocation:
+    budget: 2000

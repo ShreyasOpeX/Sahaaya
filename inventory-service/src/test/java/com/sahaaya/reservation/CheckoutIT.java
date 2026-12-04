@@ -29,6 +29,7 @@ class CheckoutIT extends CheckoutFixture {
 
     @Test
     void snapshotsPricesAndConfirmsExactPositionsAndWireResult() throws Exception {
+        jdbc.update("UPDATE inventory SET safety_stock=7 WHERE sku_id=101 AND node_id=22");
         jdbc.update("UPDATE sku SET price_minor_units=421 WHERE id=101");
         var request = hold();
         pending("pay",request);
@@ -143,6 +144,7 @@ class CheckoutIT extends CheckoutFixture {
 
     @Test
     void lateSoldTransferFailureRollsBackAndRetriesWithoutRefund() throws Exception {
+        jdbc.update("UPDATE inventory SET safety_stock=7 WHERE sku_id=101 AND node_id=22");
         var request = hold();
         pending("pay",request);
         step("PAYMENT_PAID");

@@ -21,15 +21,17 @@ public class SagaTransitions {
     private final OwnedStock stock;
     private final ProvisionalAllocation allocation;
     private final CheckoutResponses responses;
+    private final AllocationService planner;
 
     public SagaTransitions(JdbcTemplate jdbc, CheckoutKeys keys, SagaLeases leases, OwnedStock stock,
-            ProvisionalAllocation allocation, CheckoutResponses responses) {
+            ProvisionalAllocation allocation, CheckoutResponses responses, AllocationService planner) {
         this.jdbc = jdbc;
         this.keys = keys;
         this.leases = leases;
         this.stock = stock;
         this.allocation = allocation;
         this.responses = responses;
+        this.planner = planner;
     }
 
     @Transactional
@@ -63,19 +65,17 @@ public class SagaTransitions {
     }
 
     @Transactional
-    public void confirm(SagaWork work) {
+    public void confirm(SagaWork work, com.sahaaya.allocation.Allocator.Decision proposal) {
         if (work.state() != PAYMENT_PAID) throw new IllegalArgumentException("Confirmation requires payment");
         var key = lockBusinessRows(work);
         if (key == null) return;
-        var held = stock.lockLines(work);
         java.util.List<OrderDetails.Line> selected;
         try {
-            selected = allocation.select(held, work.amount());
+            selected = planner.finalizePlan(work, proposal, allocation);
         } catch (ProvisionalAllocation.FulfilmentRejected rejection) {
             leases.finish(work, REFUND_PENDING, null, null, "FULFILMENT_REJECTED", 0);
             return;
         }
-        stock.sell(work.id(), selected);
         transitionOwners(work, "CONFIRMED", "CONFIRMED");
         leases.finish(work, CONFIRMED, null, null, null, 0);
         var detail = new OrderDetails(work.id(), work.reservationId(), "CONFIRMED", "PAID", work.amount(),

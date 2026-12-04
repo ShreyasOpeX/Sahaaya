@@ -26,11 +26,12 @@ services:
       timeout: 3s
       retries: 12
 
-  inventory-service:
+  inventory-service-1:
     build: .
     environment:
       DB_HOST: postgres
       SAHAAYA_PAYMENT_URL: http://mock-payment-service:8090
+      SAHAAYA_WORKER_IDENTITY: replica-1
       POSTGRES_DB: ${POSTGRES_DB:-sahaaya}
       POSTGRES_USER: ${POSTGRES_USER:-sahaaya}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sahaaya_local_only}
@@ -39,8 +40,6 @@ services:
         condition: service_healthy
       postgres:
         condition: service_healthy
-    ports:
-      - "127.0.0.1:${APP_PORT:-8080}:8080"
     stop_grace_period: 30s
     healthcheck:
       test:
@@ -56,6 +55,54 @@ services:
       timeout: 4s
       retries: 6
       start_period: 30s
+
+  inventory-service-2:
+    build: .
+    environment:
+      DB_HOST: postgres
+      SAHAAYA_PAYMENT_URL: http://mock-payment-service:8090
+      SAHAAYA_WORKER_IDENTITY: replica-2
+      POSTGRES_DB: ${POSTGRES_DB:-sahaaya}
+      POSTGRES_USER: ${POSTGRES_USER:-sahaaya}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sahaaya_local_only}
+    depends_on:
+      mock-payment-service:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    stop_grace_period: 30s
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/8080
+          printf 'GET /actuator/health/readiness HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3
+          read -r status <&3
+          [[ "$$status" == HTTP/*" 200 "* ]]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+      start_period: 30s
+
+  nginx:
+    image: nginx:1.27.3-alpine
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      inventory-service-1:
+        condition: service_healthy
+      inventory-service-2:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "inventory-service-1", "8080"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
 
 volumes:
   postgres-data:

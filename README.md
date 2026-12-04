@@ -88,6 +88,10 @@ The internal mock accepts POST and GET at /charges/{key} and /refunds/{key}. POS
 
 Set sahaaya.payment.url, connect-timeout and response-timeout under the sahaaya.payment prefix. Worker settings under sahaaya.checkout include wait, worker-enabled, interval, batch, lease, backoff and max-backoff. Compose supplies SAHAAYA_PAYMENT_URL. Run the Maven clean verification command below with Docker available for the real provider and PostgreSQL tests.
 
+## Allocation explanation
+
+GET /orders/{id}/allocation/explanation returns the actual confirmed allocation and the inventory snapshot used to compare alternatives. A confirmed pre-V4 order has no decision trace. See [allocation and benchmark](docs/engineering-decisions.md#quantity-aware-allocation).
+
 ## Start the local stack
 
 Install Docker Engine with Linux containers and the Compose v2 plugin, or Docker Desktop. The first build needs network access to Docker Hub and Maven Central. From the repository root run:

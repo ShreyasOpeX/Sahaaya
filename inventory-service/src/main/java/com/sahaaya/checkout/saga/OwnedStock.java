@@ -25,18 +25,6 @@ class OwnedStock {
         return lines;
     }
 
-    void sell(UUID orderId, List<Line> lines) {
-        for (var line : lines) {
-            requireOne(jdbc.update("""
-                    UPDATE inventory SET reserved_quantity=reserved_quantity-?, sold_quantity=sold_quantity+?
-                    WHERE sku_id=? AND node_id=? AND ?>0 AND reserved_quantity>=?
-                    """, line.quantity(), line.quantity(), line.skuId(), line.nodeId(), line.quantity(), line.quantity()));
-            requireOne(jdbc.update("""
-                    INSERT INTO order_line(order_id,sku_id,node_id,quantity,unit_price_minor_units) VALUES (?,?,?,?,?)
-                    """, orderId, line.skuId(), line.nodeId(), line.quantity(), line.unitPriceMinorUnits()));
-        }
-    }
-
     void release(List<Line> lines) {
         for (var line : lines) {
             requireOne(jdbc.update("""

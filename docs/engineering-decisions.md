@@ -168,15 +168,21 @@ One worker processes up to eight steps per sweep. The default fixed delay is 100
 
 The mock provider serializes writes using SQLite BEGIN IMMEDIATE. A primary key on operation kind and key preserves the original result. A unique original charge key limits each successful charge to one full refund, even with competing refund keys. Conflicting financial parameters return 409. A 404 lookup means the key has no committed record at that instant. SQLite busy/unavailable replies are unresolved. Durable retention and identical-request replay are required provider guarantees. Process restart tests use the original storage. Phase 5 will test recovery across deployed application replicas.
 
-## Allocation before and after payment
+## Quantity-aware allocation
 
-One selected origin node counts as one shipment. Total distance sums origin-to-destination distance once per selected node. Phase 1's node-order plan establishes feasibility only. The proposed Phase 4 optimizer compares feasible plans lexicographically by distinct shipping nodes, total distance, then the sorted (node ID, SKU ID, quantity) assignment. Future finalization must retain the feasible hold or transfer it atomically.
+After payment, the worker reads all positions for the held SKUs in one PostgreSQL statement. Each position contributes unprotected available units plus this reservation's original hold. V4 stores decimal node coordinates at microdegree precision. Existing rows default to the synthetic origin (0,0) until provisioned. Distances are Haversine distances with Earth radius 6,371,000 m, rounded once per node.
 
-Seed the search with a quantity-aware greedy plan: repeatedly select the node covering the most remaining units within its capacity, breaking ties by distance and stable ID. A greedy dead end is inconclusive. Explore alternative node subsets and feasible quantity assignments with bounded branch-and-bound. Prune only when infeasibility or a valid lower bound rules out improvement. Use a deterministic state-expansion budget. On exhaustion, return the best feasible incumbent with a bound-reached flag and diagnostics. With no incumbent, report search exhaustion separately from proven infeasibility.
+The allocator tries each node in ascending distance and ID order. If no individual node can fill the cart, it seeds a feasible incumbent from both provisional ownership and deterministic nearest-node-per-SKU greedy allocation. Branch-and-bound tests remaining aggregate capacity and prunes supersets exceeding the incumbent shipment count. At equal count it can prune greater distance. Minimal feasible subsets use every member. Redundant subsets have smaller representatives. There is no node dominance filter. Sorted node IDs resolve objective ties and assignment fills nearest nodes first. Worst-case unrestricted search is exponential. Each expanded state can scan and sort the candidate positions. The default budget is 2,000 expansions, configurable via `sahaaya.allocation.budget`. A bounded search returns the best feasible incumbent found.
 
-Before payment, reserve specific node quantities and capacity under the reservation ID. After payment the existing plan remains a feasible fallback under the fixed-capacity assumption. For a better plan, lock the union of nodes and inventory in canonical order. Spend only this reservation's existing holds plus newly validated free surplus. Transfer quantity and capacity deltas and finalize in a single transaction. A failed transfer rolls back all changes and preserves the original holds. Never spend another reservation's units.
+Planning holds no inventory locks. Confirmation checks the saga fence and locks the header, order and union of original and proposed positions in ascending SKU/node order. It verifies exact demand, frozen prices, ownership and current surplus. A capacity race selects original ownership for the entire cart. One guarded update per position implements available + old - new, reserved - old and sold + new. Historical reservation lines retain the provisional quantities. Confirmed order lines describe the sale. The response and JSON decision snapshot commit in the same transaction.
 
-**Review** — Confirm capacity lifetime, tie ordering and search budget. Benchmark small instances against exhaustive enumeration.
+GET /orders/{id}/allocation/explanation returns the committed plan, compared greedy and provisional alternatives, distances, quantities, safety floors and locked balances. Unknown orders return 404. Pending, declined and legacy orders without recorded decisions return 409. Optimality refers to the planning snapshot. Snapshot metrics are estimates of geographic distance, not route lengths.
+
+Run the benchmark from the repository root after compiling the module with Java 21:
+
+```sh
+java --class-path inventory-service/target/classes harness/allocation-benchmark/Benchmark.java
+```
 
 ## Committed events and optional intelligence
 
