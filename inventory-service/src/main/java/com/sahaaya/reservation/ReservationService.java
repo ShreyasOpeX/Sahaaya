@@ -33,25 +33,31 @@ public class ReservationService {
 
     public ReservationResult reserve(List<RequestedCartLine> cart) {
         var requested = normalize(cart);
-        return transaction.execute(status -> {
-            var ids = requested.keySet();
-            var known = new HashSet<>(inventory.knownSkuIds(ids));
-            for (long skuId : ids) {
-                if (!known.contains(skuId)) {
-                    throw new ReservationException(UNKNOWN_SKU, "Unknown SKU " + skuId);
-                }
-            }
-            var plan = plan(requested, inventory.lockPositions(ids));
-            for (var line : plan) {
-                if (!inventory.moveToReserved(line.skuId(), line.nodeId(), line.quantity())) {
-                    throw new ReservationException(INVALID_INVENTORY_STATE, "Locked inventory could not be reserved");
-                }
-            }
-            return reservations.save(plan);
-        });
+        return transaction.execute(status -> persistLockedPlan(prepare(requested)));
     }
 
-    private Map<Long, Integer> normalize(List<RequestedCartLine> cart) {
+    // Callers keep the same transaction open from planning through persistence.
+    List<ReservedInventoryLine> prepare(Map<Long, Integer> requested) {
+        var ids = requested.keySet();
+        var known = new HashSet<>(inventory.knownSkuIds(ids));
+        for (long skuId : ids) {
+            if (!known.contains(skuId)) {
+                throw new ReservationException(UNKNOWN_SKU, "Unknown SKU " + skuId);
+            }
+        }
+        return plan(new TreeMap<>(requested), inventory.lockPositions(ids));
+    }
+
+    ReservationResult persistLockedPlan(List<ReservedInventoryLine> plan) {
+        for (var line : plan) {
+            if (!inventory.moveToReserved(line.skuId(), line.nodeId(), line.quantity())) {
+                throw new ReservationException(INVALID_INVENTORY_STATE, "Locked inventory could not be reserved");
+            }
+        }
+        return reservations.save(plan);
+    }
+
+    static Map<Long, Integer> normalize(List<RequestedCartLine> cart) {
         if (cart == null || cart.isEmpty() || cart.size() > MAX_CART_LINES) {
             throw new ReservationException(INVALID_CART, "A cart must contain 1 to 100 lines");
         }

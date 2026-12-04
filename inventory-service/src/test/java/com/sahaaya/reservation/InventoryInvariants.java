@@ -13,6 +13,20 @@ final class InventoryInvariants {
     private InventoryInvariants() {}
 
     static void verify(JdbcTemplate jdbc, Map<UUID, Map<Long, Integer>> expectedCarts) {
+        verifyLedger(jdbc);
+        var headers = jdbc.queryForList("SELECT id FROM reservation", UUID.class);
+        assertThat(headers).containsExactlyInAnyOrderElementsOf(expectedCarts.keySet());
+        var actual = new HashMap<UUID, Map<Long, Integer>>();
+        jdbc.query("""
+                SELECT reservation_id, sku_id, sum(quantity) AS units FROM reservation_line
+                GROUP BY reservation_id, sku_id
+                """, (RowCallbackHandler) row -> actual
+                .computeIfAbsent(row.getObject("reservation_id", UUID.class), ignored -> new HashMap<>())
+                .put(row.getLong("sku_id"), Math.toIntExact(row.getLong("units"))));
+        assertThat(actual).isEqualTo(expectedCarts);
+    }
+
+    static void verifyLedger(JdbcTemplate jdbc) {
         jdbc.query("""
                 SELECT i.*, COALESCE(holds.units, 0) AS held
                 FROM inventory i LEFT JOIN (
@@ -39,15 +53,26 @@ final class InventoryInvariants {
                 WHERE i.sku_id IS NULL OR r.id IS NULL
                 """, Long.class)).isZero();
 
-        var headers = jdbc.queryForList("SELECT id FROM reservation", UUID.class);
-        assertThat(headers).containsExactlyInAnyOrderElementsOf(expectedCarts.keySet());
-        var actual = new HashMap<UUID, Map<Long, Integer>>();
-        jdbc.query("""
-                SELECT reservation_id, sku_id, sum(quantity) AS units FROM reservation_line
-                GROUP BY reservation_id, sku_id
-                """, (RowCallbackHandler) row -> actual
-                .computeIfAbsent(row.getObject("reservation_id", UUID.class), ignored -> new HashMap<>())
-                .put(row.getLong("sku_id"), Math.toIntExact(row.getLong("units"))));
-        assertThat(actual).isEqualTo(expectedCarts);
+        assertThat(jdbc.queryForObject("""
+                SELECT count(*) FROM idempotency_record WHERE execution_status <> 'COMPLETED'
+                """, Long.class)).isZero();
+        assertThat(jdbc.queryForObject("""
+                SELECT count(*) FROM reservation r
+                WHERE NOT EXISTS (SELECT 1 FROM reservation_line l WHERE l.reservation_id = r.id)
+                """, Long.class)).isZero();
+        // Independently reconcile the stored wire result with the immutable position-level ledger.
+        assertThat(jdbc.queryForObject("""
+                WITH successes AS (
+                    SELECT convert_from(response_body, 'UTF8')::jsonb AS body, response_location
+                    FROM idempotency_record WHERE operation_scope = 'CREATE_RESERVATION' AND http_status = 201
+                )
+                SELECT count(*) FROM successes s
+                LEFT JOIN reservation r ON r.id = (s.body->>'reservationId')::uuid
+                WHERE r.id IS NULL OR s.response_location IS DISTINCT FROM '/reservations/' || r.id
+                   OR s.body->'lines' IS DISTINCT FROM (
+                       SELECT jsonb_agg(jsonb_build_object('skuId', sku_id, 'nodeId', node_id, 'quantity', quantity)
+                                        ORDER BY sku_id, node_id)
+                       FROM reservation_line WHERE reservation_id = r.id)
+                """, Long.class)).isZero();
     }
 }
