@@ -78,13 +78,15 @@ final class InventoryInvariants {
                 """, Long.class)).isZero();
         assertThat(jdbc.queryForObject("""
                 WITH expected AS (
-                    SELECT o.id AS order_id,l.sku_id,l.node_id,l.quantity,
+                    SELECT o.id AS order_id,l.sku_id,sum(l.quantity) AS quantity,
                            (s.price_by_sku->>l.sku_id::text)::bigint AS price
                     FROM customer_order o JOIN checkout_saga s ON s.id=o.id
                     JOIN reservation_line l ON l.reservation_id=o.reservation_id WHERE o.status='CONFIRMED'
-                )
-                SELECT count(*) FROM expected e FULL JOIN order_line l USING(order_id,sku_id,node_id)
-                WHERE e.quantity IS DISTINCT FROM l.quantity OR e.price IS DISTINCT FROM l.unit_price_minor_units
+                    GROUP BY o.id,l.sku_id,s.price_by_sku
+                ), actual AS (SELECT order_id,sku_id,sum(quantity) quantity,min(unit_price_minor_units) lo,
+                    max(unit_price_minor_units) hi FROM order_line GROUP BY order_id,sku_id)
+                SELECT count(*) FROM expected e FULL JOIN actual l USING(order_id,sku_id)
+                WHERE e.quantity IS DISTINCT FROM l.quantity OR e.price IS DISTINCT FROM l.lo OR e.price IS DISTINCT FROM l.hi
                 """, Long.class)).isZero();
         assertThat(jdbc.queryForObject("""
                 SELECT count(*) FROM reservation r

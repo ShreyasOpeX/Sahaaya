@@ -37,7 +37,7 @@ class ReservationMigrationIT {
         var phaseTwo = Flyway.configure().dataSource(source).target("2").load();
         assertThat(phaseTwo.migrate().migrationsExecuted).isOne();
         var flyway = Flyway.configure().dataSource(source).load();
-        assertThat(flyway.migrate().migrationsExecuted).isOne();
+        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(2);
         flyway.validate();
         assertThat(jdbc.queryForObject("SELECT id FROM reservation WHERE status = 'HELD' AND expired_at IS NULL",
                 UUID.class)).isEqualTo(id);
