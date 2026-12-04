@@ -16,14 +16,27 @@ services:
       timeout: 3s
       retries: 12
 
+  mock-payment-service:
+    build: ./harness/mock-payment-service
+    volumes:
+      - payment-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8090/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
   inventory-service:
     build: .
     environment:
       DB_HOST: postgres
+      SAHAAYA_PAYMENT_URL: http://mock-payment-service:8090
       POSTGRES_DB: ${POSTGRES_DB:-sahaaya}
       POSTGRES_USER: ${POSTGRES_USER:-sahaaya}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sahaaya_local_only}
     depends_on:
+      mock-payment-service:
+        condition: service_healthy
       postgres:
         condition: service_healthy
     ports:
@@ -46,3 +59,4 @@ services:
 
 volumes:
   postgres-data:
+  payment-data:

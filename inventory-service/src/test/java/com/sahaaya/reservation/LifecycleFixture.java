@@ -65,7 +65,7 @@ abstract class LifecycleFixture {
         client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
                 .connectTimeout(Duration.ofSeconds(10)).build();
         origin = URI.create("http://localhost:" + port);
-        jdbc.execute("TRUNCATE idempotency_record, reservation_line, reservation, inventory, fulfilment_node, sku");
+        jdbc.execute("TRUNCATE idempotency_record, checkout_saga, order_line, customer_order, reservation_line, reservation, inventory, fulfilment_node, sku");
         jdbc.update("INSERT INTO sku (id, code, name) VALUES (101, 'A', 'Rice'), (102, 'B', 'Beans')");
         jdbc.update("""
                 INSERT INTO fulfilment_node (id, code, name, type)
@@ -92,7 +92,11 @@ abstract class LifecycleFixture {
     }
 
     HttpResponse<byte[]> post(String key, String body) throws Exception {
-        var request = HttpRequest.newBuilder(origin.resolve("/reservations")).timeout(Duration.ofSeconds(30))
+        return post("/reservations", key, body);
+    }
+
+    HttpResponse<byte[]> post(String path, String key, String body) throws Exception {
+        var request = HttpRequest.newBuilder(origin.resolve(path)).timeout(Duration.ofSeconds(30))
                 .header("Content-Type", "application/json");
         if (key != null) {
             request.header("Idempotency-Key", key);

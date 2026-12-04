@@ -56,7 +56,7 @@ class ReservationIT {
 
     @BeforeEach
     void resetDisposableDatabase() {
-        jdbc.execute("TRUNCATE reservation_line, reservation, inventory, fulfilment_node, sku");
+        jdbc.execute("TRUNCATE idempotency_record, checkout_saga, order_line, customer_order, reservation_line, reservation, inventory, fulfilment_node, sku");
         jdbc.update("INSERT INTO sku (id, code, name) VALUES (1, 'A', 'Rice'), (2, 'B', 'Beans')");
         jdbc.update("""
                 INSERT INTO fulfilment_node (id, code, name, type)

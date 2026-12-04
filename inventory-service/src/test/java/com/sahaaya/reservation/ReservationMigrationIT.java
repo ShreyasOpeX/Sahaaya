@@ -34,6 +34,8 @@ class ReservationMigrationIT {
                 """, id);
         jdbc.update("INSERT INTO reservation_line VALUES (?, 1, 1, 3)", id);
 
+        var phaseTwo = Flyway.configure().dataSource(source).target("2").load();
+        assertThat(phaseTwo.migrate().migrationsExecuted).isOne();
         var flyway = Flyway.configure().dataSource(source).load();
         assertThat(flyway.migrate().migrationsExecuted).isOne();
         flyway.validate();

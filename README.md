@@ -2,7 +2,7 @@
 
 Sahaaya is a general-purpose retail inventory reservation and fulfilment engine. Its demonstration scenario is the responsible distribution of essential goods during demand surges.
 
-**Phase 2** adds idempotent HTTP reservation creation, a Spring Data JPA read API and scheduled release of expired holds. The local application and PostgreSQL run as two Compose services. Flyway applies V1 and V2. Integration tests provision disposable inventory.
+**Phase 3** adds durable checkout and payment reconciliation to the reservation engine. Compose runs the application, PostgreSQL and an independent mock payment provider. Flyway manages V1 through V3.
 
 ## Reservation API
 
@@ -32,7 +32,7 @@ Location: /reservations/64316bb2-7156-4923-af19-853b505d61c3
 {"reservationId":"64316bb2-7156-4923-af19-853b505d61c3","status":"EXPIRED","createdAt":"2026-12-04T10:00:00Z","expiresAt":"2026-12-04T10:05:00Z","expiredAt":"2026-12-04T10:05:00.412Z","checkoutEligible":false,"lines":[{"skuId":101,"nodeId":11,"quantity":3},{"skuId":102,"nodeId":11,"quantity":2}]}
 ```
 
-A HELD response has `expiredAt: null`. At the deadline, eligibility immediately becomes false according to PostgreSQL time. A HELD row continues to own its units until the worker commits the release. Production callers need authentication and authorization to read another party's reservation. Possession of a UUID alone provides neither. The future checkout contract will supply destination information.
+A HELD response has `expiredAt: null`. At the deadline, eligibility immediately becomes false according to PostgreSQL time. A HELD row continues to own its units until the worker commits the release. Production callers need authentication and authorization to read another party's reservation. Possession of a UUID alone provides neither. Checkout accepts the destination when acquiring ownership.
 
 ### Retries and errors
 
@@ -61,6 +61,32 @@ Errors use a single JSON field, for example `{"code":"OUT_OF_STOCK"}`.
 | `sahaaya.expiry.max-per-sweep` | `100` | Maximum single-reservation transactions per invocation |
 
 The internal Phase 1 `ReservationService.reserve` still treats each call as a new hold. The public POST wraps the same plan and transfer operations in the database-backed key protocol. [Engineering decisions](docs/engineering-decisions.md)
+
+## Checkout and order API
+
+POST /checkout accepts the same Idempotency-Key header rules as reservation creation. Example JSON:
+
+```json
+{"reservationId":"64316bb2-7156-4923-af19-853b505d61c3","destination":{"latitude":12.9716,"longitude":77.5946}}
+```
+
+A successful 201 carries Location /orders/{id} and JSON with orderId, reservationId, status CONFIRMED, paymentStatus PAID, totalAmountMinorUnits, currency, destination, shipmentCount and lines (skuId, nodeId, quantity, unitPriceMinorUnits). GET /orders/{id} returns the durable order and payment state through one JPA fetch join. Pending orders have empty confirmed lines. Unknown orders return 404.
+
+Prices are positive INR minor units. V3 supplies a default of 100 paise per unit for existing and newly inserted catalogue rows. Checkout snapshots each price and checks the exact total fits a signed 64-bit integer. Destinations accept latitude from -90 to 90 and longitude from -180 to 180, both inclusive, with exact microdegree precision. The checkout fingerprint hashes the 16 UUID bytes and the two signed 32-bit microdegree coordinates in big-endian order. Equivalent trailing zeros replay.
+
+| HTTP | Checkout outcome |
+| --- | --- |
+| 400 | Invalid key, malformed request, invalid coordinates or amount overflow |
+| 404 | Reservation or order missing |
+| 409 | Expired reservation, ownership already acquired, different fingerprint or completed fulfilment compensation |
+| 402 | Definitive PAYMENT_DECLINED |
+| 503 | Retry after one second. CHECKOUT_PENDING includes orderId and statusLocation. The three-second default wait occurs outside the ownership transaction. Infrastructure errors can also return 503. |
+
+Retry with the original key and payload. The temporary 503 is never stored as terminal. Terminal results preserve the original status, bytes, content type and Location. Assessment keys are global per operation and retained indefinitely.
+
+The internal mock accepts POST and GET at /charges/{key} and /refunds/{key}. POST requires integer amount and currency INR. A refund also requires chargeKey. The receipt includes key, chargeKey, amount, currency, status and reference. Hash buckets for charge keys allocate 80% to immediate approval, 15% to immediate decline and 5% to delayed responses after durable success or decline. These are probabilities across random keys. The default ambiguous delay is three seconds. The provider container uses Python 3.12.10, SQLite on the payment-data volume, and internal port 8090. Only test containers set PAYMENT_TEST_SETTINGS to a local outcome configuration file.
+
+Set sahaaya.payment.url, connect-timeout and response-timeout under the sahaaya.payment prefix. Worker settings under sahaaya.checkout include wait, worker-enabled, interval, batch, lease, backoff and max-backoff. Compose supplies SAHAAYA_PAYMENT_URL. Run the Maven clean verification command below with Docker available for the real provider and PostgreSQL tests.
 
 ## Start the local stack
 
@@ -119,7 +145,8 @@ Keep the application a package-by-feature modular monolith. Two future stateless
 | 0 | Application, PostgreSQL, health checks, build and review worksheet |
 | 1 | Inventory schema, atomic multi-SKU holds, deterministic provisional allocation and PostgreSQL concurrency tests |
 | 2 | HTTP reservations, durable response replay, JPA reads and distributed expiry processing |
-| Later | Checkout, payment reconciliation, optimized allocation and crash recovery |
-| Evaluation and integrations | Two replicas, NGINX, payment simulator, outbox and Kafka in KRaft mode, k6, invariant checks and optional read-only Spring AI with Ollama |
+| 3 | Durable checkout, payment reconciliation, refund compensation and fenced workflow recovery |
+| 4 / 5 | Optimized allocation and two-replica chaos verification |
+| Evaluation and integrations | Two replicas, NGINX, outbox and Kafka in KRaft mode, k6, invariant checks and optional read-only Spring AI with Ollama |
 
 The engineering worksheet records proposals and outstanding decisions. The harness brief describes future evaluation responsibilities. [Decision worksheet](docs/engineering-decisions.md) · [Harness brief](harness/README.md)

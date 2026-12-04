@@ -1,6 +1,6 @@
 # Engineering decision worksheet
 
-**Status** — Phases 1 and 2 are implemented. Checkout, optimized allocation, recovery and event integrations are proposals for review.
+**Status** — Phases 1 through 3 are implemented. Optimized allocation, multi-replica evaluation and event integrations remain proposals.
 
 ## Deployment and ownership
 
@@ -100,7 +100,7 @@ One READ COMMITTED transaction inserts the claim using ON CONFLICT DO NOTHING. A
 
 The owner verifies catalogue membership and prepares the entire plan under inventory row locks. Only UNKNOWN_SKU and OUT_OF_STOCK rejections from this planning step become terminal HTTP results. The owner otherwise transfers stock, inserts the header and ownership lines, serializes the creation DTO, and updates its sole IN_PROGRESS record to COMPLETED. Serialization, guarded updates and commit can all fail. Exceptions roll the claim and all business writes back together. The HTTP layer receives the result after commit. Malformed input and invalid keys fail before ownership. Transient infrastructure errors never become permanent business results.
 
-A single short transaction is practical here because every effect is local to PostgreSQL. It also holds a connection and may block competing writers during a hot-key or hot-SKU wait. A payment provider cannot participate in that commit. Phase 3 needs durable checkout steps, external call identity and reconciliation of unknown outcomes before retry or compensation.
+A single short transaction is practical here because every effect is local to PostgreSQL. It also holds a connection and may block competing writers during a hot-key or hot-SKU wait. A payment provider cannot participate in that commit. Phase 3 uses durable checkout steps, external call identity and reconciliation of unknown outcomes before retry or compensation.
 
 ## Reservation ownership and expiration
 
@@ -108,7 +108,7 @@ The database stamps a new hold after inventory locking. V2 preserves V1 HELD row
 
 Each fixed-delay invocation processes at most 100 reservations by default. Every iteration calls a transactional processor on a separate Spring bean. Its single ordered selection takes one due HELD row FOR UPDATE SKIP LOCKED. PostgreSQL statement_timestamp() gives that selection one indexed cutoff. The processor then locks the inventory positions referenced by the immutable ownership lines, in ascending (sku_id, node_id) order. Each guarded transfer restores exactly the owned quantity at its original node and requires one affected row. A final guarded HELD-to-EXPIRED transition records PostgreSQL wall time. One commit releases both stock and ownership. Historical lines remain queryable. A failed release or transition rolls back the entire reservation. The scheduler logs the failure and ends the sweep. The next fixed delay bounds retries, though a repeatedly failing oldest reservation can delay later work and requires investigation.
 
-All operations on an existing reservation acquire its header lock first, then affected inventory rows in canonical order. Creation locks stock first and inserts a new unique header. A future checkout claim must lock the existing reservation row and recheck HELD and database time under that lock. GET reports eligibility as `status = 'HELD' AND expires_at > statement_timestamp()` against the same statement snapshot as its lines. A due HELD row remains physically reserved and ineligible while waiting for release. Sweep backlog, locks and scheduler downtime can increase that lag.
+All operations on an existing reservation acquire its header lock first, then affected inventory rows in canonical order. Creation locks stock first and inserts a new unique header. Checkout locks the existing reservation row and rechecks HELD and database time under that lock. GET reports eligibility as `status = 'HELD' AND expires_at > statement_timestamp()` against the same statement snapshot as its lines. A due HELD row remains physically reserved and ineligible while waiting for release. Sweep backlog, locks and scheduler downtime can increase that lag.
 
 ## Verification boundary
 
@@ -116,16 +116,57 @@ Failsafe runs on disposable PostgreSQL 16.13 databases. The concurrency tests co
 
 ## Checkout, uncertain payment and restart
 
-The proposed Phase 3 checkout contract will claim a reservation, coordinate payment and record the order using a durable saga with short transactions. Review destination fields, authenticated ownership, checkout key scope and replay horizon, provider lookup semantics and recovery ownership before implementation.
+An order and its saga share a UUID. The order owns the immutable reservation ID, destination, amount and currency. The saga owns the frozen price map, provider keys, receipts, retry schedule and lease. PostgreSQL derives payment status from the saga state. A unique reservation reference prevents two checkout owners. A composite foreign key requires the saga and order to identify the same reservation. An in-progress checkout key references a saga through a deferred foreign key. The transaction can therefore claim the key first and must establish its durable owner before commit. Early business rejections complete the key without creating an order.
 
-1. Claim the reservation and save the saga step, amount, currency, payment intent, selected provider and stable provider charge key before any external call. Commit and release database locks.
-2. Call the provider outside the transaction. The simulator should produce 15% declines and 5% unknown timeout outcomes on first logical charges. Repeated calls with the same key must refer to the same operation. A definitive decline releases stock once. A timeout persists an unresolved intent and schedules a status lookup. Retain stock while the result is unknown.
-3. After confirmed payment, validate the final allocation and convert owned holds to sold units. Persist allocation, confirmed order, saga completion, replay response and corresponding outbox entries atomically. A transient failure retries this local step.
-4. If fulfilment becomes permanently impossible after a confirmed charge, persist a compensating refund intent and stable, distinct refund key first. Reconcile ambiguous refunds using the same provider. Record completion and release remaining holds in a guarded transaction.
+```mermaid
+erDiagram
+    reservation ||--o| customer_order : produces
+    customer_order ||--|| checkout_saga : progresses
+    customer_order ||--o{ order_line : confirms
+    inventory ||--o{ order_line : supplies
+    checkout_saga o|--|| idempotency_record : resumes
+```
 
-After kill -9, a survivor scans due nonterminal work, atomically claims a time-limited database lease and increments its ownership generation. Guard writes by generation and expected step so an old worker cannot finalize. A crash after sending a charge and before recording its reply looks identical to a lost request. Query the persisted provider and key, retry with the same key only under the provider's deduplication contract, and keep an unresolved result pending. Apply the same procedure to refunds. Never switch provider for an unresolved intent.
+```mermaid
+stateDiagram-v2
+    [*] --> PAYMENT_PENDING
+    PAYMENT_PENDING --> PAYMENT_UNKNOWN
+    PAYMENT_UNKNOWN --> PAYMENT_UNKNOWN
+    PAYMENT_PENDING --> PAYMENT_DECLINED
+    PAYMENT_UNKNOWN --> PAYMENT_DECLINED
+    PAYMENT_PENDING --> PAYMENT_PAID
+    PAYMENT_UNKNOWN --> PAYMENT_PAID
+    PAYMENT_PAID --> CONFIRMED
+    PAYMENT_PAID --> REFUND_PENDING
+    REFUND_PENDING --> REFUND_UNKNOWN
+    REFUND_UNKNOWN --> REFUND_UNKNOWN
+    REFUND_PENDING --> COMPENSATED
+    REFUND_UNKNOWN --> COMPENSATED
+```
 
-**Review** — Confirm provider lookup, deduplication retention and authoritative negative lookup semantics. If a provider cannot resolve an outcome within its retention window, surface it for operator reconciliation. Compare polling with signed provider callbacks plus a polling fallback.
+| Transaction | Locks and durable effect |
+| --- | --- |
+| Acquire | Claim CHECKOUT key, lock reservation header, check HELD and database wall time after the lock wait. Snapshot server prices and destination. Guard the deadline again on transition to CHECKOUT_IN_PROGRESS. Insert the new PENDING order and saga with two random UUID operation keys. Commit before calling the provider. |
+| Claim work | Select one due nonterminal saga ordered by next attempt and ID with FOR UPDATE SKIP LOCKED. Set lease owner, database deadline and increment the fence. Commit. |
+| External operation | The worker performs a bounded HTTP call using the persisted intent. It holds no PostgreSQL transaction during the call. |
+| Record paid or unknown | Lock the saga under expected state, owner, fence and unexpired lease. Store the receipt or the classified retry, release the lease and schedule the next step. |
+| Confirm, decline or compensate | Lock idempotency record, saga, reservation, order, then inventory in ascending SKU and node order. Sell or release the recorded quantities. Guard every transfer and terminal update. Persist the original response bytes and ownership transitions together. |
+| Retry | A technical failure rolls back the result transaction. A separate fenced write records a retry. Integrity errors retain ownership with INTEGRITY_REVIEW. A terminal fulfilment rejection from the allocation boundary commits REFUND_PENDING before initiating any refund. |
+
+New orders insert new rows during acquisition. All paths touching existing business rows follow the hierarchy above. Single-row lease and expiry transactions acquire only the locks they need. A duplicate request reads the existing key after the unique-index wait and polls committed snapshots outside the creation transaction. Checkout eligibility ends when the reservation leaves HELD. Ordinary expiration selects only HELD rows. Decline and completed refund move checkout ownership to RELEASED. Confirmation moves it to CONFIRMED and writes exact historical order lines. Shipment count is the distinct number of provisional nodes.
+
+| Interruption | Durable recovery |
+| --- | --- |
+| After intent, before charge | Reclaim PAYMENT_PENDING and POST the stored charge key. |
+| During the call or after provider commit, before recording the result | Reclaim the lease and reuse the same key. PAYMENT_UNKNOWN first looks up the charge. A missing key permits another identical POST. |
+| After recording successful payment | PAYMENT_PAID resumes local confirmation. |
+| During confirmation | The failed transaction leaves stock, lines and response at their prior committed values. Reclaim PAYMENT_PAID. |
+| During refund or before saving its receipt | REFUND_PENDING reuses the stable refund key. REFUND_UNKNOWN queries it and can safely resubmit. Only a definitive REFUNDED receipt permits release. |
+| After terminal commit, before HTTP delivery | The original key returns the saved bytes and headers. |
+
+One worker processes up to eight steps per sweep. The default fixed delay is 100 ms, lease 15 seconds, connection timeout 500 ms and response timeout 800 ms. Unknown outcomes and technical failures back off from 250 ms to 30 seconds. A stalled worker can resume only while its fence, owner, state and lease remain valid. Exhausting client patience or passing the reservation deadline preserves unresolved ownership. Operator investigation may be needed for a persistent provider conflict or damaged ownership record. The shared scheduler can delay ordinary expiry while a checkout sweep is busy.
+
+The mock provider serializes writes using SQLite BEGIN IMMEDIATE. A primary key on operation kind and key preserves the original result. A unique original charge key limits each successful charge to one full refund, even with competing refund keys. Conflicting financial parameters return 409. A 404 lookup means the key has no committed record at that instant. SQLite busy/unavailable replies are unresolved. Durable retention and identical-request replay are required provider guarantees. Process restart tests use the original storage. Phase 5 will test recovery across deployed application replicas.
 
 ## Allocation before and after payment
 
