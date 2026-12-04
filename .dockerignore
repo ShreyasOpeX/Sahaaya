@@ -1,0 +1,10 @@
+**
+!pom.xml
+!mvnw
+!.mvn/
+!.mvn/wrapper/
+!.mvn/wrapper/maven-wrapper.properties
+!inventory-service/
+!inventory-service/pom.xml
+!inventory-service/src/
+!inventory-service/src/**

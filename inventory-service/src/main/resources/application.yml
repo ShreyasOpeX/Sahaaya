@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: inventory-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${POSTGRES_DB:sahaaya}
+    username: ${POSTGRES_USER:sahaaya}
+    password: ${POSTGRES_PASSWORD}
+    hikari:
+      connection-timeout: 5000
+      connection-init-sql: SET TIME ZONE 'UTC'
+  sql:
+    init:
+      mode: never
+  flyway:
+    enabled: true
+  jackson:
+    time-zone: UTC
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+server:
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,db

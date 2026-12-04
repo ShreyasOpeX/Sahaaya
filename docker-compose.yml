@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:16.13-bookworm
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sahaaya}
+      POSTGRES_USER: ${POSTGRES_USER:-sahaaya}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sahaaya_local_only}
+      TZ: UTC
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-15432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  inventory-service:
+    build: .
+    environment:
+      DB_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-sahaaya}
+      POSTGRES_USER: ${POSTGRES_USER:-sahaaya}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sahaaya_local_only}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    stop_grace_period: 30s
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/8080
+          printf 'GET /actuator/health/readiness HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3
+          read -r status <&3
+          [[ "$$status" == HTTP/*" 200 "* ]]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+      start_period: 30s
+
+volumes:
+  postgres-data:
