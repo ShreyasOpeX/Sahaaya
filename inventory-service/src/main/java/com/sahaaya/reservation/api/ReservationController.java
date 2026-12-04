@@ -1,6 +1,6 @@
 package com.sahaaya.reservation.api;
 
-import java.net.URI;
+import com.sahaaya.idempotency.HttpIdempotency;
 import java.util.List;
 import java.util.UUID;
 
@@ -29,17 +29,11 @@ class ReservationController {
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<?> create(@RequestHeader HttpHeaders headers, @Valid @RequestBody Cart cart) {
-        var keys = headers.get("Idempotency-Key");
-        if (keys == null || keys.size() != 1 || keys.getFirst().isBlank()
-                || keys.getFirst().codePointCount(0, keys.getFirst().length()) > 128) {
+        var key = HttpIdempotency.key(headers);
+        if (key.isEmpty()) {
             return ResponseEntity.badRequest().body(new ReservationResponses.Error("INVALID_IDEMPOTENCY_KEY"));
         }
-        var result = service.create(keys.getFirst(), cart.lines());
-        var response = ResponseEntity.status(result.status()).contentType(MediaType.parseMediaType(result.contentType()));
-        if (result.location() != null) {
-            response.location(URI.create(result.location()));
-        }
-        return response.body(result.body());
+        return HttpIdempotency.response(service.create(key.get(), cart.lines()));
     }
 
     @GetMapping("/{id}")

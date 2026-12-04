@@ -32,7 +32,7 @@ final class InventoryInvariants {
                 FROM inventory i LEFT JOIN (
                     SELECT l.sku_id, l.node_id, sum(l.quantity) AS units
                     FROM reservation_line l JOIN reservation r ON r.id = l.reservation_id
-                    WHERE r.status = 'HELD' GROUP BY l.sku_id, l.node_id
+                    WHERE r.status IN ('HELD','CHECKOUT_IN_PROGRESS') GROUP BY l.sku_id, l.node_id
                 ) holds USING (sku_id, node_id)
                 """, (RowCallbackHandler) row -> {
             long initial = row.getLong("initial_quantity");
@@ -54,7 +54,37 @@ final class InventoryInvariants {
                 """, Long.class)).isZero();
 
         assertThat(jdbc.queryForObject("""
-                SELECT count(*) FROM idempotency_record WHERE execution_status <> 'COMPLETED'
+                SELECT count(*) FROM idempotency_record k LEFT JOIN checkout_saga s ON s.id=k.saga_id
+                WHERE k.execution_status <> 'COMPLETED' AND (k.operation_scope <> 'CHECKOUT' OR s.id IS NULL
+                    OR s.state IN ('CONFIRMED','PAYMENT_DECLINED','COMPENSATED'))
+                """, Long.class)).isZero();
+        assertThat(jdbc.queryForObject("""
+                SELECT count(*) FROM customer_order o JOIN reservation r ON r.id=o.reservation_id
+                LEFT JOIN checkout_saga s ON s.id=o.id LEFT JOIN idempotency_record k ON k.saga_id=s.id
+                WHERE s.id IS NULL OR k.saga_id IS NULL OR CASE o.status
+                    WHEN 'CONFIRMED' THEN r.status <> 'CONFIRMED' OR s.payment_status <> 'PAID'
+                        OR s.state <> 'CONFIRMED' OR k.http_status IS DISTINCT FROM 201
+                        OR (convert_from(k.response_body,'UTF8')::jsonb->>'orderId') IS DISTINCT FROM o.id::text
+                    WHEN 'PENDING' THEN r.status <> 'CHECKOUT_IN_PROGRESS' OR k.execution_status <> 'IN_PROGRESS'
+                    ELSE r.status <> 'RELEASED' OR o.status <> s.state OR k.execution_status <> 'COMPLETED'
+                        OR (o.status='COMPENSATED' AND s.payment_status <> 'REFUNDED')
+                        OR (o.status='PAYMENT_DECLINED' AND s.payment_status <> 'DECLINED') END
+                """, Long.class)).isZero();
+        // Fixtures start with zero sold stock. Compare every confirmed position to its original ownership and price.
+        assertThat(jdbc.queryForObject("""
+                SELECT count(*) FROM inventory i WHERE i.sold_quantity <> (
+                    SELECT coalesce(sum(l.quantity),0) FROM order_line l JOIN customer_order o ON o.id=l.order_id
+                    WHERE o.status='CONFIRMED' AND l.sku_id=i.sku_id AND l.node_id=i.node_id)
+                """, Long.class)).isZero();
+        assertThat(jdbc.queryForObject("""
+                WITH expected AS (
+                    SELECT o.id AS order_id,l.sku_id,l.node_id,l.quantity,
+                           (s.price_by_sku->>l.sku_id::text)::bigint AS price
+                    FROM customer_order o JOIN checkout_saga s ON s.id=o.id
+                    JOIN reservation_line l ON l.reservation_id=o.reservation_id WHERE o.status='CONFIRMED'
+                )
+                SELECT count(*) FROM expected e FULL JOIN order_line l USING(order_id,sku_id,node_id)
+                WHERE e.quantity IS DISTINCT FROM l.quantity OR e.price IS DISTINCT FROM l.unit_price_minor_units
                 """, Long.class)).isZero();
         assertThat(jdbc.queryForObject("""
                 SELECT count(*) FROM reservation r
