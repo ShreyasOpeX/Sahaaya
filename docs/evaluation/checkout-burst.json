@@ -1,0 +1,58 @@
+{
+  "project": "sahaaya-release-eval-202612050901",
+  "unique_checkout_keys": 5000,
+  "distinct_held_reservations": 50,
+  "headers_sent": 5050,
+  "peak_sent_awaiting_response": 5000,
+  "duration_seconds": 21.844000000040978,
+  "counts": {
+    "http_409": 4950,
+    "RESERVATION_ALREADY_OWNED": 4950,
+    "http_503": 50,
+    "http_402": 6,
+    "PAYMENT_DECLINED": 6,
+    "http_201": 44,
+    "CONFIRMED": 44
+  },
+  "invariants": {
+    "project": "sahaaya-release-eval-202612050901",
+    "inventory": {
+      "skus": 50,
+      "warehouses": 5,
+      "stores": 200,
+      "positions": 347,
+      "stocked_nodes": 130,
+      "stocked_stores": 125,
+      "initial": 1200,
+      "available": 1156,
+      "safety": 25,
+      "reserved": 0,
+      "sold": 44
+    },
+    "violations": {
+      "stock_balance": 0,
+      "negative_stock": 0,
+      "safety_stock": 0,
+      "active_ownership": 0,
+      "sold_ownership": 0,
+      "terminal_lifecycle": 0,
+      "duplicate_orders": 0,
+      "unfinished_claims": 0,
+      "unresolved_orders": 0,
+      "unresolved_stock": 0,
+      "cart_coverage": 0,
+      "duplicate_charge_keys": 0,
+      "duplicate_full_refunds": 0,
+      "unowned_receipts": 0,
+      "payment_mismatches": 0
+    },
+    "provider_receipts": {
+      "PAID": 44,
+      "DECLINED": 6
+    },
+    "saga_states": {
+      "PAYMENT_DECLINED": 6,
+      "CONFIRMED": 44
+    }
+  }
+}

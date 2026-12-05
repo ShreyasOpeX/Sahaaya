@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-12-05T08:32:41.360043",
+  "config": {
+    "workflows": 50,
+    "concurrency": 20,
+    "seed": 42,
+    "chaos": false
+  },
+  "metrics": {
+    "completed_workflows": 50,
+    "reservation_success": 39,
+    "reservation_out_of_stock": 11,
+    "checkout_attempted": 39,
+    "checkout_confirmed": 33,
+    "checkout_declined": 0,
+    "checkout_pending": 0,
+    "duration_seconds": 4.721651
+  }
+}

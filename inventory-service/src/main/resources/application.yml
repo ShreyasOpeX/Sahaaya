@@ -49,6 +49,18 @@ management:
         readiness:
           include: readinessState,db
 
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui/index.html
+    operations-sorter: alpha
+    tags-sorter: alpha
+  info:
+    title: "Sahaaya — Intelligent, Fault-Tolerant Omnichannel Fulfilment Engine"
+    description: "Inventory reservation and order fulfilment across warehouses and stores during retail flash sales"
+    version: "0.1.0"
+
 sahaaya:
   worker:
     identity: ${SAHAAYA_WORKER_IDENTITY:${random.uuid}}
