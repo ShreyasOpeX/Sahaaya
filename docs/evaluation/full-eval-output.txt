@@ -1,0 +1,12 @@
+=== Sahaaya Assessment Evaluation ===
+Target workflows: 5000
+Max concurrency: 50
+
+Loading assessment data...
+Data already loaded or error (continuing)
+Inventory positions:    347 | 327 
+
+Generating 5000 purchase workflows...
+Generated 5000 workflows
+
+Executing reservations (concurrency: 50)...

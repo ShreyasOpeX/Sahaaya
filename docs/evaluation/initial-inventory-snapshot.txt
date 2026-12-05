@@ -1,0 +1,30 @@
+Sahaaya Assessment Dataset - Initial Inventory Snapshot
+Generated: 2026-12-05
+Seed: 42 (deterministic)
+
+Dataset Configuration:
+- SKUs: 50 (ID range: 10001-10050)
+- Warehouses: 5 (ID range: 20001-20005)
+- Stores: 200 defined (ID range: 30001-30200, subset used)
+- Geographic distribution: Real Indian city coordinates for warehouses
+- Price range: 100-999 paise (INR minor units)
+
+Physical Inventory Distribution:
+- Total physical units: 1200
+- Warehouse units: 858 (71.5%)
+- Store units: 342 (28.5%)
+- Safety stock: ~25 units (first 25 SKUs at primary warehouse)
+- Online-reservable: ~1175 units
+
+SKU Categories:
+- Hot SKUs (10001-10010): Widely distributed, 4-5 units/warehouse, sparse stores
+- Medium SKUs (10011-10035): Balanced distribution, 3-4 units/warehouse, 3 stores
+- Cold SKUs (10036-10050): Concentrated in 3-4 warehouses, 2 stores
+
+Initial State (all positions):
+- available_quantity = initial_quantity
+- reserved_quantity = 0
+- sold_quantity = 0
+- Conservation: initial = available + reserved + sold (holds for all)
+       347 |   50 |   130 |     1200 |     25 |       1175
+

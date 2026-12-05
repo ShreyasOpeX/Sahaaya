@@ -48,7 +48,7 @@ $resHeaders = @{
     "Idempotency-Key" = $resKey
 }
 
-$resResponse = Invoke-WebRequest -Uri "$NginxUrl/reservations" -Method POST -Headers $resHeaders -Body $resBody
+$resResponse = Invoke-WebRequest -Uri "$NginxUrl/reservations" -Method POST -Headers $resHeaders -Body $resBody -UseBasicParsing
 if ($resResponse.StatusCode -ne 201) {
     Write-Error "Reservation failed with status $($resResponse.StatusCode)"
 }
@@ -74,8 +74,13 @@ $checkoutHeaders = @{
 }
 
 # Submit checkout (may return 503 pending)
-$checkoutResponse = Invoke-WebRequest -Uri "$NginxUrl/checkout" -Method POST -Headers $checkoutHeaders -Body $checkoutBody -SkipHttpErrorCheck
-Write-Host "Initial checkout response: $($checkoutResponse.StatusCode)" -ForegroundColor Cyan
+try {
+    $checkoutResponse = Invoke-WebRequest -Uri "$NginxUrl/checkout" -Method POST -Headers $checkoutHeaders -Body $checkoutBody -UseBasicParsing
+    Write-Host "Initial checkout response: $($checkoutResponse.StatusCode)" -ForegroundColor Cyan
+} catch {
+    $checkoutResponse = $_.Exception.Response
+    Write-Host "Initial checkout response: $($checkoutResponse.StatusCode.value__)" -ForegroundColor Cyan
+}
 
 # Wait briefly for saga to reach PAYMENT_PENDING or PAYMENT_UNKNOWN
 Start-Sleep -Seconds 1
@@ -97,31 +102,38 @@ while ($waited -lt $maxWait) {
     $waited++
     
     # Retry checkout with same key
-    $retryResponse = Invoke-WebRequest -Uri "$NginxUrl/checkout" -Method POST -Headers $checkoutHeaders -Body $checkoutBody -SkipHttpErrorCheck
+    try {
+        $retryResponse = Invoke-WebRequest -Uri "$NginxUrl/checkout" -Method POST -Headers $checkoutHeaders -Body $checkoutBody -UseBasicParsing
+        $statusCode = $retryResponse.StatusCode
+    } catch {
+        $retryResponse = $_.Exception.Response
+        if ($null -eq $retryResponse) { Write-Host "!" -NoNewline; continue }
+        $statusCode = $retryResponse.StatusCode.value__
+    }
     
-    if ($retryResponse.StatusCode -eq 201) {
+    if ($statusCode -eq 201) {
         $orderResult = $retryResponse.Content | ConvertFrom-Json
         $orderId = $orderResult.orderId
         Write-Host "Order $orderId confirmed after ${waited}s" -ForegroundColor Green
         break
-    } elseif ($retryResponse.StatusCode -eq 402) {
-        Write-Host "⚠ Payment declined" -ForegroundColor Yellow
+    } elseif ($statusCode -eq 402) {
+        Write-Host "Payment declined" -ForegroundColor Yellow
         break
-    } elseif ($retryResponse.StatusCode -eq 503) {
+    } elseif ($statusCode -eq 503) {
         # Still pending
         Write-Host "." -NoNewline
     } else {
-        Write-Host "`nUnexpected status: $($retryResponse.StatusCode)" -ForegroundColor Yellow
+        Write-Host "`nUnexpected status: $statusCode" -ForegroundColor Yellow
     }
 }
 
 Write-Host
 
 if ($null -eq $orderId) {
-    Write-Host "⚠ Order not confirmed within ${maxWait}s. Check saga state manually." -ForegroundColor Yellow
+    Write-Host "Order not confirmed within ${maxWait}s. Check saga state manually." -ForegroundColor Yellow
 } else {
     # Verify order
-    $orderResponse = Invoke-WebRequest -Uri "$NginxUrl/orders/$orderId" -Method GET
+    $orderResponse = Invoke-WebRequest -Uri "$NginxUrl/orders/$orderId" -Method GET -UseBasicParsing
     $order = $orderResponse.Content | ConvertFrom-Json
     Write-Host "Order status: $($order.status), Payment status: $($order.paymentStatus)" -ForegroundColor Cyan
 }
