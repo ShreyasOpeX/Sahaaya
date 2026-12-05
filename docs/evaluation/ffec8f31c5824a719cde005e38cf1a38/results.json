@@ -1,0 +1,1545 @@
+{
+  "run_id": "ffec8f31c5824a719cde005e38cf1a38",
+  "project": "sahaaya-release-eval-20261205090000",
+  "configured_concurrency": 200,
+  "workflows": 5000,
+  "workload_seconds": 52.703000000095926,
+  "throughput": 94.87125970041363,
+  "peak_client_requests": {
+    "workload/reservations": 200,
+    "workload": 200,
+    "workload/checkout": 200,
+    "replay/reservations": 438,
+    "replay": 500,
+    "replay/checkout": 62
+  },
+  "peak_headers_sent_awaiting_response": {
+    "workload": 200,
+    "workload/reservations": 200,
+    "workload/checkout": 200,
+    "replay": 200,
+    "replay/reservations": 177,
+    "replay/checkout": 26
+  },
+  "metrics": {
+    "workload/reservations_calls": 5000,
+    "workload/reservations_http_201": 706,
+    "reservations_created": 706,
+    "workload/checkout_calls": 2878,
+    "workload/reservations_http_409": 4294,
+    "OUT_OF_STOCK": 4294,
+    "workflows_completed": 5000,
+    "workload/checkout_http_402": 123,
+    "PAYMENT_DECLINED": 123,
+    "workload/checkout_http_503": 2080,
+    "workload/checkout_http_201": 583,
+    "confirmed": 583,
+    "workload/checkout_http_502": 92,
+    "replay/reservations_calls": 438,
+    "replay/checkout_calls": 62,
+    "replay/reservations_http_409": 390,
+    "replay/reservations_http_201": 48,
+    "replay/checkout_http_201": 54,
+    "replay/checkout_http_402": 8
+  },
+  "latency": {
+    "workload/reservations": {
+      "p50_ms": 46.0,
+      "p95_ms": 234.0,
+      "p99_ms": 1454.0
+    },
+    "workflow": {
+      "p50_ms": 78.0,
+      "p95_ms": 13250.0,
+      "p99_ms": 20562.0
+    },
+    "workload/checkout": {
+      "p50_ms": 2875.0,
+      "p95_ms": 3218.0,
+      "p99_ms": 3766.0
+    },
+    "replay/reservations": {
+      "p50_ms": 390.0,
+      "p95_ms": 5047.0,
+      "p99_ms": 5187.0
+    },
+    "replay/checkout": {
+      "p50_ms": 375.0,
+      "p95_ms": 5047.0,
+      "p99_ms": 5187.0
+    }
+  },
+  "chaos": {
+    "replica": "inventory-service-1",
+    "container": "9ed2ead815a497f88858fcc7ebe3f259f307b18f7e47b2d103f0737f9c6286ea",
+    "terminated_at": "2026-12-05T03:31:02.408902122Z",
+    "workflows_completed_before_kill": 2597,
+    "active_sagas_before_kill": [
+      {
+        "id": "01c35354-f89f-4fd1-aa74-2a4fd9fe94b6",
+        "charge_key": "d1afa68f-60b5-4871-b4bb-1d9d3566aaa2",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "024ccb3b-ce68-4f45-b8bd-78d1e5a11131",
+        "charge_key": "48bd1c6a-aeb2-4fd0-8d36-e17c5e3ac5be",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "033dd83b-f369-482d-b3af-40ef29228033",
+        "charge_key": "2131f339-3cbd-4a27-8683-afe14db69a73",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "03a74030-2970-4a2e-848b-966546b421a5",
+        "charge_key": "e302763e-4e94-48da-9169-1382e4a9f14f",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "03f07123-970f-431d-af75-522172e0967b",
+        "charge_key": "24ede2ef-76a4-4f13-a04a-4e51bd32444a",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "06c0ad00-56ba-4f25-b75f-a4bdeb3cc353",
+        "charge_key": "4d0b28c6-5b7b-4fb8-bc5f-3d5f642002e3",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "08917375-0206-4c00-8862-17915bf1ed9f",
+        "charge_key": "b9c4d09f-1d34-41f6-8124-c4b3e492843e",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "089f7ec4-59b1-40e5-9bf1-b571669345da",
+        "charge_key": "7a2aae76-d5b2-40d9-b570-48daae15c484",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "096499f6-f727-4f44-bba2-315f91faa477",
+        "charge_key": "89d3a07a-6f0f-48ab-bcad-db97f686f975",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "0afe81a3-388f-4ac6-9f4a-789acae39696",
+        "charge_key": "c769496b-ddef-4685-9a0f-1cf297efdb59",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "0b5179b4-4d54-4e06-aac1-0b6b7df94774",
+        "charge_key": "b390a63e-19e5-41ae-85f2-fdead3212721",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "0b7bf678-7c2e-4063-b4bc-dc76617af259",
+        "charge_key": "cd7beb53-6a56-4e54-ad67-a90977e3802d",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "0d39f3b5-c016-4e44-88a9-1123c7eb24d1",
+        "charge_key": "d29f671c-ebaa-4463-927d-c613110de0f7",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "10ae7104-a769-49b9-8757-301ff5a01744",
+        "charge_key": "682fca59-b8e5-4d15-a699-c6b16b0f55ab",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "111b49dd-9fa8-45f6-b097-7fb5e9b8d416",
+        "charge_key": "a9e01a15-58e4-4d68-ad5b-6d6156c75727",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "111eb2dd-6b9b-4c67-bc35-2a13367d2636",
+        "charge_key": "62a7c163-3521-43f7-aa54-5378004446da",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "1121b5a6-995a-499b-a8b0-f9bb5533b4cc",
+        "charge_key": "1cd7e8e0-d183-4355-b636-267807a258da",
+        "state": "PAYMENT_PENDING",
+        "fence": 1,
+        "lease_owner": "029a5aa9-1168-4ec3-8f2d-360ac071a6af"
+      },
+      {
+        "id": "1124c18f-46f5-41dd-8667-0054d0673d02",
+        "charge_key": "311c0737-b563-47e4-a5ac-b7ed576d5327",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "133a46bc-61e9-4dab-86d7-235ee554bd37",
+        "charge_key": "ffdcb585-f026-42d2-a8b9-1cec03b61e4a",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "148036d1-cfb0-43c0-a2a0-55aa1a0381d1",
+        "charge_key": "a286b3ae-1660-4643-a8c0-6be0387b0880",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "14a4bc33-5e4c-4753-bd17-076eac2445cd",
+        "charge_key": "d2287270-237f-4818-acbb-67bfe89115c1",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "15efc9c8-119e-48a1-819b-42fa367c9ae9",
+        "charge_key": "05cfeb4d-2aec-4041-bfd9-52fe6a53ba31",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "15f9784e-a68b-4474-bcb1-3f0741e326d4",
+        "charge_key": "7703e9e6-0781-41d3-9cb1-3cc4101a353b",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "16dd2e5f-8da2-4abe-9c26-277aedc408db",
+        "charge_key": "6e359a18-0e38-4602-a58f-97dc95ac244f",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "183ceaac-86cf-439f-b6fa-7375a8da5b74",
+        "charge_key": "03130c3a-44d6-4a20-9cfb-69f16651f4f0",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "188b4b61-5c7e-4d59-859b-51a1ed53f279",
+        "charge_key": "7928890a-9bf3-4436-b871-09cf4dc51ed1",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "1933290d-7683-45c7-8e18-5777be103ad6",
+        "charge_key": "a270804c-0d21-49b8-bd4a-f0d70b0d6560",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "1971cc7d-9f6f-4eb4-8291-8b5f2f726b0e",
+        "charge_key": "a194f3be-c38a-4aae-9fd2-02775e204eda",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "1b6555c3-424f-4fbd-a6ec-1293009b8108",
+        "charge_key": "15a2c510-649e-4212-b7e0-82bc95e2d287",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "1f981d73-b36f-47a5-8428-791b3472eaf7",
+        "charge_key": "dc56eb0e-37f3-468a-9674-9dcfae985224",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "20050c5b-2110-452e-a1e4-d35238375f44",
+        "charge_key": "25614d87-436a-4a33-84ad-649792bde2db",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "22b66999-e77a-4a84-9e76-3ec70a99799e",
+        "charge_key": "d797c3f3-25a8-4c23-bba0-c09b5a830927",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "231d4f61-c5ce-47af-9bd3-95566b5415bc",
+        "charge_key": "9eb78e3f-229a-4f00-81d6-a7b086206e6c",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "23fbe26f-97cc-4617-aad3-777e99f7e4cf",
+        "charge_key": "55129679-a07c-4ed6-b6b4-321d8857b16f",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "25c37d3f-a0ff-4d11-afdb-55ad52ae8535",
+        "charge_key": "77f3418a-9a19-4be8-ac48-286dac5ab724",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "25cc08b8-de36-4493-b90f-56b8f75e7794",
+        "charge_key": "91929111-50f0-48cf-92bf-ef9f58513a81",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "25d983f7-35fc-41d4-bc0b-ddfd455b8f15",
+        "charge_key": "b4237cc5-9093-494b-8122-d35b0dbf57f6",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "26f5e064-d9ec-4f9a-9804-8f7eb61b2dcd",
+        "charge_key": "e96b6124-e34f-46c7-a991-2f2a02bd9888",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "28858777-ce4c-4e58-81c1-1d29c5e8a45e",
+        "charge_key": "3b0f4d9e-65b9-4608-90f1-d19e45914b07",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "28cbee35-ecf3-4067-969a-c0e6fabcfcb2",
+        "charge_key": "fb48a6f7-1dc6-4b33-8ac3-f9ccdead3794",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "2b924413-fb9b-4343-a139-715352cda3a4",
+        "charge_key": "5bd249a0-cdda-4f6a-8e33-c36705fba4be",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "2ceae5a7-fbdc-45bd-9b61-4d96f1227634",
+        "charge_key": "8f926948-613a-4772-ad31-586caef9dfc6",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "2decda1f-5111-4f76-b8d1-ca8d70326a4c",
+        "charge_key": "e540aad9-90e7-452a-a9d7-d61032894ce2",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "2febe2c2-463b-437a-bb16-bf6c0ce85e31",
+        "charge_key": "6837ed62-8e1b-4640-a591-8c7183a71ac2",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "3023d880-fe51-4d9c-b031-54495599df6e",
+        "charge_key": "6edc8ba9-31c7-4884-8d7d-e2a7f8834fb4",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "33e22760-38cc-4e3e-8b18-2ce4612fa905",
+        "charge_key": "04282086-d3e3-4082-b55f-8c208c8bd83a",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "351759ff-9935-4c21-baba-d79d966cfb73",
+        "charge_key": "e8e9f0f8-cbf8-4b51-b0e5-db668b928494",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "36cb15dc-8a98-4ec7-bb23-bf748762b46e",
+        "charge_key": "25a67503-4a61-4334-82c2-f0e20654693d",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "39317009-e799-46b4-922c-3ad840827fc1",
+        "charge_key": "8bed7a8e-39b8-4653-9009-e22559b0d06d",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "3963e43c-8be8-4efc-896f-189af84231eb",
+        "charge_key": "c7926d29-3dfb-42e1-a224-900f77718b6f",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "3b0bf189-74e4-446e-8353-3c500fbc40fa",
+        "charge_key": "36b222f2-4238-46bb-8126-2ca65197f984",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "3c574b93-904e-4625-8ac2-cdd71640b125",
+        "charge_key": "1d23b856-9da2-48f7-9189-fc4ec8ff5cf9",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "3c721825-06b7-4700-b81a-1f3f9b7b290f",
+        "charge_key": "0472c62e-b43a-4797-b5db-c34a2fe92846",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "3cef03d3-764a-4281-925c-1bd997c92e08",
+        "charge_key": "6f7de452-5a55-4115-8556-0aca3f3d4cd0",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "3e3ad1d6-2d39-4e46-9c0a-a6ef13b2920b",
+        "charge_key": "0ee60452-0deb-4a93-bbc3-8247346f2ef0",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "3e79f503-14e7-475c-90f0-15748c0cdbfb",
+        "charge_key": "445466de-af37-4e2a-b97e-daf4c209dd00",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "40ade88a-08fb-457d-9b4c-71b4d20bc2f8",
+        "charge_key": "16aba14e-e37a-47c7-bc4b-c8f8f0175c46",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "40cbac49-5644-43bf-942a-f839c6aa22d5",
+        "charge_key": "07a8f335-769a-459a-95cb-64e457e58b84",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "4137af14-230b-4413-8b1c-a8f06605b3d6",
+        "charge_key": "b1dc9ae1-2dc1-467f-985f-e0a0064cc6a6",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "4238b539-51b4-44e7-b612-296c4deb7da3",
+        "charge_key": "d94b0303-a967-4ffd-88f6-a571ef76422b",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "47fce56b-874d-4772-9e31-bdcea196e3ca",
+        "charge_key": "31fe4697-db7d-4846-88ad-11d850edd95a",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "48a522d2-22d9-462e-92a6-b5ce09fcc571",
+        "charge_key": "a4c689f8-773f-4a89-ab00-e21de9f6fe89",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "48f9df44-d099-4b5d-b5ee-e9deec123d13",
+        "charge_key": "5628be2d-b572-4c7c-b9db-b6976b4f7621",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "4a5fc07f-cabf-431b-9d40-94da1905976d",
+        "charge_key": "51c472c3-d543-481a-b2d9-a3e050eaffa3",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "4a8a7209-4163-4afa-9b4f-e0f849790b36",
+        "charge_key": "fdc15a90-ddd4-418e-a597-b3e6059f4cbf",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "4c169fc2-34a4-4f13-822f-3df7a3bc8ebe",
+        "charge_key": "8c7f12d8-c786-4584-be70-38263d791b12",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "4d497259-24e0-40bc-8885-3b2a7bcfae25",
+        "charge_key": "9e697065-77d0-4831-8678-3c2c45a29146",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "4def8e5e-7daf-4b5e-95e7-5c54f4a33e05",
+        "charge_key": "75e87e46-025a-47bf-94a0-93fa0003b7ab",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "4fb56814-8ee2-4e1f-a6e1-cc781cd7f24b",
+        "charge_key": "19be9819-d004-41ae-bf94-cff70587e4db",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "50c4d21f-73c2-40ca-8bee-fc2d2cdc4401",
+        "charge_key": "be2578c9-d7f2-4207-aa79-dfb86f27a877",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "50d391ea-7532-4d29-9bb7-f5d1415599e3",
+        "charge_key": "f14ff958-431d-4027-b827-76403a2981be",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "5348a65e-5e98-4480-8299-46a1250cb992",
+        "charge_key": "8743d2c3-41fe-457a-9d2b-787c6b1e9c74",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "538ca913-7540-4f9b-bbb2-b17dcde56c1b",
+        "charge_key": "6368c169-41e8-4613-8042-fc4701fe28af",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "558ba7b5-8bda-45ab-91bb-6e2159505e72",
+        "charge_key": "2b0a11de-f364-4b58-83a7-b15cd2379663",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "56d7230a-21f7-46da-a56b-c796e5f8fd3b",
+        "charge_key": "129232fb-5c6c-4bc7-bac9-29cc2c2b6b9a",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "58310761-5ce0-405d-b24a-b058b4c16d15",
+        "charge_key": "491e4332-57c4-4821-a590-755d30664720",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "5898a901-2d4d-4a1b-9ff6-60bedb599118",
+        "charge_key": "d59b5f83-f519-4006-9d7c-db2f0b67d65f",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "595cbe4d-66c3-4ebf-b58b-c51bfbacbf3d",
+        "charge_key": "9ebbb815-0fe5-4d97-80f6-20f91ee432a7",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "597d44dc-f191-42de-b7ae-282aed47cd60",
+        "charge_key": "d5844520-4c1d-48ad-8708-79da92c2ce7b",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "5c3c9676-9fde-4ee4-9bfb-b703fe3e10b1",
+        "charge_key": "9f88a305-56f9-482b-a109-16b03f577795",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "5d661ffd-75d1-4d9b-89e1-35d55cc86423",
+        "charge_key": "47caf5aa-efab-4f11-b39c-95d62d72920c",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "5fd23969-46ec-4f2f-9887-3bf11f4b7906",
+        "charge_key": "4f36d62e-9ba8-4dd1-a5d5-bbbfb023ef1e",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "5ff92417-4ecf-4256-9e0c-9bdbf450a366",
+        "charge_key": "967ef1f4-57b2-48ed-8b45-b368a0536ee7",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "61f864b3-8394-4985-9593-bbfa0d93f009",
+        "charge_key": "ca8dabf4-adeb-416a-8582-d1be1127f11c",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "625f9455-293f-425e-b804-9afa60428a0a",
+        "charge_key": "2ab6fa27-162c-403a-9e40-0bfb56817954",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "64a468b0-10f7-4f7d-86e6-44f3e415fd5b",
+        "charge_key": "c479117c-9577-4a9b-ab78-4a2d3a753be8",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "6593cb80-bc27-405e-8a1b-3d277c5a9e6b",
+        "charge_key": "20a14002-71f5-4407-87e0-e236a8bcc04f",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "66515193-a3cb-4451-9b56-3d6092e618a1",
+        "charge_key": "dd76f388-6fa2-4984-a9cf-abb701babdae",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "677545ff-e34a-418a-8fd6-70dc50ea0cd9",
+        "charge_key": "11d77841-e811-478b-9e52-6ee5bca0cd27",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "69678cc9-0157-4c02-be7a-e0ddb5ef7de9",
+        "charge_key": "edfeb0f1-1823-4443-bec0-e664761276a1",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "6a430343-fdc6-456d-b913-165e0be18cd2",
+        "charge_key": "28376562-2f66-4515-9fd8-d43e609b8589",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "6c1aecf2-b81c-4c60-8971-91f83a2dc7fa",
+        "charge_key": "8bb8cf06-e348-4110-ba37-a389d5994216",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "6f780847-2e15-495c-8e37-91e96e10e084",
+        "charge_key": "07f70d79-bfb6-4c9e-b05c-143924167525",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "6f9c07e5-2922-4b50-959a-6d528fa37623",
+        "charge_key": "98731c5b-687c-4556-857a-e4cb348545ea",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "6fa832ec-cc84-419a-9bc1-65b46229d751",
+        "charge_key": "21f5a44a-78a9-4028-b990-6472a5374923",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "727fa00b-7671-45c2-9b04-8d4727d3ac2e",
+        "charge_key": "b3b78e52-baca-488e-9c30-5a2a6fe53ba2",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "7824d3b4-f318-45eb-a46d-a1e7915cd48c",
+        "charge_key": "c9009f3e-a2b7-4201-9aa9-fa77bd18554a",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "786d6415-6e2c-4595-8426-dece46133dd8",
+        "charge_key": "db206437-ab2d-4cef-835a-55ccc39943b9",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "7959af22-db1f-454c-a6b8-b0e5b1dce9fd",
+        "charge_key": "6dae3f64-2edc-45b6-8449-4bb1b73b2466",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "79e00b42-952e-4e99-a949-aa6df530f1e3",
+        "charge_key": "d1b75ecc-d8d0-401e-b355-aa95c0685e87",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "79eec311-da1d-469d-aaac-ea268dce9950",
+        "charge_key": "62aa032d-292e-40d4-86c3-836a2534d5c3",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "7d90755f-4e48-4ea3-9d01-46abf786164b",
+        "charge_key": "321e91c1-aad0-406f-810f-26e8ea4c8ea0",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "805af745-8f13-41c5-ba59-b6de72be8884",
+        "charge_key": "fbb00d29-eefc-472b-b298-22e2e73fdbd1",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "829b4316-78e3-4f43-9f47-c72dd7ce5da3",
+        "charge_key": "0e007348-6c85-4937-bed5-4daa2faf5e5f",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "8569e039-a94f-4c93-b8fa-9dffce741722",
+        "charge_key": "e7f47904-4511-4450-98f4-adf20b46f0ad",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "8632a44c-1316-4cf6-b969-c0409ce3a1d0",
+        "charge_key": "38bf2fc9-ad5a-4120-b2e3-5adaa86785f0",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "86bb2edd-b195-47a1-ac3c-5f4f5d7fa95a",
+        "charge_key": "397ce03f-2b21-4d1c-bf5a-226092c8c7ab",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "88c7172d-5dcf-4b0e-8e03-69f0f1de616e",
+        "charge_key": "98aa9ca9-1e0d-4d1c-a5c9-1ef83f400223",
+        "state": "PAYMENT_PAID",
+        "fence": 2,
+        "lease_owner": null
+      },
+      {
+        "id": "89ffd9e2-abe4-44b8-a564-bfe26d8da937",
+        "charge_key": "80cad931-7438-4c69-bac5-d46b5ef594f7",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "8efec69f-b80c-435a-81ac-333244e659af",
+        "charge_key": "124bcf45-623b-4383-84c4-3c23a3fca67f",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "8f4c1006-d0de-47cb-aa6c-caf6ba7fca31",
+        "charge_key": "848216c8-ab1e-4f7e-beed-1f4e337c2c41",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "8fe24a0e-e2b2-4477-bd8a-c4104e1b237f",
+        "charge_key": "5cf0659e-0ce8-4982-b8c8-24b3a240e5cd",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "9224fd94-33cb-483b-a4ea-a0b36bcf9591",
+        "charge_key": "cb6fc807-11a1-4419-8fd8-5bd40647b7cf",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "962d3f5e-8031-43f1-b18b-2878746b9520",
+        "charge_key": "4ca32b8f-69ab-48dd-9826-cc95e44c327b",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "96b5e62f-1e30-41ef-99ca-32c3d780a5ca",
+        "charge_key": "0a45ec16-c385-4b87-84b6-9f99967a2b53",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "976694ab-4479-446d-b23b-e8dc2e30fcc4",
+        "charge_key": "e08a146b-b20d-4233-992d-607e2c259bfa",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "9cdfbc73-c170-43b4-998c-50c1a8dae6f9",
+        "charge_key": "c15d0b7e-7b03-4f64-919f-2d06afffb0c2",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "9f9dda37-e7cf-4ed9-8816-a60513e3fbb5",
+        "charge_key": "40da9861-1041-435e-bbdd-bde981d2be96",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "a0583734-f86c-4efd-b314-98feb9a9b953",
+        "charge_key": "4c631f3a-702d-4c3b-8be7-a588d536c81c",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "a1040e2c-3393-471a-8615-7716028beb57",
+        "charge_key": "5e085395-72c9-4553-a149-b4bafe1aa23f",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "a177b0a9-8aa8-4901-8383-2d68fd184784",
+        "charge_key": "8ed112bf-97ce-46a9-be91-82d27faedd27",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "a4193268-5801-43c9-9f2b-a6e5cd25001c",
+        "charge_key": "c9f1f90d-1a18-4b88-87ed-34c0eb7d7241",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "a6a0ac27-6c4d-4fa1-9d0b-b93a78f9c995",
+        "charge_key": "29985906-9bb8-4cc2-998d-a34c15ec37cb",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "a74285ad-c121-41a8-9544-9bf132eee98d",
+        "charge_key": "544caa6d-6413-4fa6-b31e-4a2f81a7b8f4",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "a9625111-0e70-4cb2-bbc3-4fae62e7fc58",
+        "charge_key": "e4e966b8-d0b5-4a90-b1c3-896dc9c0164d",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "a994db72-8e26-40c7-abbf-c568653783ed",
+        "charge_key": "4888bc0f-d818-4620-801b-43fabbe2cb93",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "ab38cae4-8929-4a02-84ec-0ad4a57b4388",
+        "charge_key": "afb1143d-8115-4a86-9f2b-698f2a6e3fbe",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "ab999608-49a5-4674-a556-82bf1a6e5406",
+        "charge_key": "ac1fc63c-f92b-4320-a614-e913fbd21bb7",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "acec4f61-ba9e-42ca-8861-82d8d16a4fbd",
+        "charge_key": "7c309308-4429-436d-b8b2-90bed0479ca7",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "ae851585-17ea-4012-b88c-3c5b4586f226",
+        "charge_key": "ab91b3cf-977d-4ec2-a3bb-6aac897515bc",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "b06ddb3a-f4f6-401b-a59f-60b92d676cfc",
+        "charge_key": "47645750-bda0-41d3-ac23-c412209792d4",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "b14cf389-d868-46cb-a926-f3bd372d7199",
+        "charge_key": "048c96ed-2c12-457e-af7b-5a59686cbd48",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "b1718440-7597-432d-967d-24bc94f8b813",
+        "charge_key": "2bb81968-647d-49ac-b265-3040a0d4a22b",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "b18ed574-c19a-4cae-8925-334b85ba64b6",
+        "charge_key": "31e0bfb2-db55-4d8d-92b7-d22e981eee8d",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "b2856c13-fd1a-40d1-b2f2-b3b4a5764710",
+        "charge_key": "dba365b2-3b20-4839-8be0-11ead939c606",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "b3006ad4-cd52-407a-a9ec-e47e5039e18c",
+        "charge_key": "150bb6b0-5d50-42e3-bc99-408e0716f9d9",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "b30cec79-fa2e-4733-b2f6-69da55649069",
+        "charge_key": "99afb247-e2c1-4deb-9466-94ecba0aed52",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "b39f04f6-8c6a-4764-a341-0a4d12a91098",
+        "charge_key": "d3fc70ac-f47e-46e4-9315-8ef1e67d68df",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "b499c57a-9ab0-4e02-acfe-e20d6fa47f0a",
+        "charge_key": "de4bcd8a-d80c-4cb9-8d35-132b7fc3389d",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "b5f3c776-f442-4f41-ba19-3c06255abe00",
+        "charge_key": "e22b793c-1044-4905-b540-c92ffd9a4dd7",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "b5f3d989-a635-4b37-b564-d4d5dce5fd6c",
+        "charge_key": "5580f1e3-34c4-4e6e-a690-0db0ef055074",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "b6316cb4-f083-4e77-89b1-7a05299badd1",
+        "charge_key": "37b0b90d-873e-4c9f-bed3-e66d1bc275fa",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "b7128fd8-e12c-43e2-8561-4cbb22ab483e",
+        "charge_key": "ba1bfc76-af0c-4436-8e58-0bd20e442320",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "b7cf11ae-740f-4129-9705-68de2132d689",
+        "charge_key": "fc003a84-051c-40ce-a2ee-226d6dc20de9",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "b7ed8310-acb1-417c-8ae3-9a6e9b6777d0",
+        "charge_key": "3ec3e5a6-0297-4c92-80e2-e7b875699787",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "b902c511-cad7-458f-8696-023a357f2730",
+        "charge_key": "92b5dd59-0c30-4fd3-ab64-5c6d1d044ac6",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "ba98a49e-8fbc-42fd-b84b-e38d1329cf8b",
+        "charge_key": "1bd15f14-82ff-4418-9e82-168c48b7104c",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "ba9a4e26-2f4a-45d9-8da3-22bb69e41455",
+        "charge_key": "af13c7ac-eea8-4594-93dc-fee1b4af5e34",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "bb4c2408-4394-4327-80a9-e1e7c93a83cf",
+        "charge_key": "69cf0f1d-9df0-4268-9b09-801818d76dea",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "bb5a6605-6d6a-4491-8b02-9a36ed961f4e",
+        "charge_key": "aec392e5-3ae2-4e9b-8b40-ea925aa0888c",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "be6acbd6-7dc2-4e72-b302-7adccd84744c",
+        "charge_key": "fb29c20a-487a-446c-b6d0-6d0fb05dad0e",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "c23c5889-45aa-49bf-b24e-c4fb05330acb",
+        "charge_key": "45b76479-ca2f-4dea-a88c-4e2bbb32f65b",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "c3babf01-a62e-4155-886e-cc73cddc057a",
+        "charge_key": "ee277849-f391-41ec-8b99-65eb34ab63f0",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "c49dc154-5391-459b-a650-3d0ac85023dc",
+        "charge_key": "e66d0781-c631-42ba-8f08-6d5c609e9ead",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "c5266d44-d013-41dd-a8a8-afd477f12285",
+        "charge_key": "c7025a64-2d2f-4116-9a16-0454c1b69a95",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "c554753a-307c-40b7-b13f-3bf76d2730a2",
+        "charge_key": "b2225487-bec7-44e6-8c30-bc3575185e6e",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "c6b67998-a2e8-4b2a-a6dd-37fa0a428993",
+        "charge_key": "8f70d343-5a25-4c16-9a4c-0deabb19ea8a",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "c7d092fa-ad0f-4618-8069-3f0ebaafd009",
+        "charge_key": "1e781044-0a22-46bf-82ee-77ba4c1ce454",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "c8399900-9bbb-4b6a-bef6-90b109bd23da",
+        "charge_key": "822c611a-0714-46ec-96fe-d43b135a8d5c",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "c970ebb8-2a3c-4375-8598-c2e2daaf57f7",
+        "charge_key": "d88dce38-7e4b-487f-be7b-f35e28dd32cf",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "c9cb9cfe-8b9a-4927-b306-6d944ff62f0e",
+        "charge_key": "a976f329-6ff1-4bd6-bdfc-171d55ec49ff",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "cc309219-a036-4951-a7f7-8f323597c77b",
+        "charge_key": "702b4d3a-ecc4-4837-b12b-be17a58f0cfc",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "ce59491a-0d0c-45a0-a556-9c6198a013fb",
+        "charge_key": "698e7c5c-5cb8-4b35-ad2c-55f46b84eecf",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "cf749319-1c71-408d-8ae7-6b4dacdf6e9a",
+        "charge_key": "866912ca-cced-4132-a03c-4638c383b589",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "d0dffaeb-b079-4a6c-ab70-fbfd92f39ac8",
+        "charge_key": "ca348cec-159c-40e1-8f17-09dbfab0f71f",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "d33e6d0e-f76e-4a22-8d87-99ba203910d4",
+        "charge_key": "f4876fee-68c8-4da6-8479-f35103e9a9dc",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "d5b5f794-ce08-4fa1-afd0-b6f3ca024982",
+        "charge_key": "6ebddff6-108a-4cd9-b89f-431dac69b1fb",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "d5c915ac-f898-4fec-9c47-d3a68c7bff13",
+        "charge_key": "44f8e5b2-ac77-4ab8-9080-9566a7cf44d4",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "d66af4a7-5ee4-4d7b-a909-28a9f47907bb",
+        "charge_key": "289f9227-d87b-4890-ac28-b024562f03c8",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "d672ed44-9d5f-43a3-b1c3-e49224e18a33",
+        "charge_key": "0b2c6855-0787-492d-8506-9a888ff1734a",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "d8055a86-a95c-409d-9590-2bd36eac425f",
+        "charge_key": "6a80f14d-7d8f-4124-b048-ceafcb3728a1",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "daae112f-cff5-4d86-868d-957cb4e88f6d",
+        "charge_key": "8123b3a3-29aa-4d38-b209-ba62da9e2532",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "dbf93e88-d918-433f-b326-2c79c51a78da",
+        "charge_key": "43095b4c-0a32-4028-af31-1cfc567b48ec",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "dd834c2c-a982-494d-95eb-f4a533411365",
+        "charge_key": "6027bdee-2a97-4ef6-8136-df23418aa64d",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "df03d2c5-22ba-4ab9-83e0-beec8d4dd8c1",
+        "charge_key": "41694738-13c1-4343-abb5-84ef31c647b4",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "df760cca-29ed-4eef-a4c7-be205a13080d",
+        "charge_key": "18173dd9-7232-40ec-b642-20de62bd2345",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "e0bbc7cb-ea02-40fc-b9d2-c12140b657f4",
+        "charge_key": "433c8bb6-eeb9-4433-b6b7-9bb2da998fb9",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "e1bb76ae-86b5-4d4f-8fd7-fced6b1369af",
+        "charge_key": "3b1afef3-1c79-4585-9978-20b296b3f6e3",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "e3430407-d3ab-4a16-87df-e5994a9bc399",
+        "charge_key": "99114985-b40e-4ba7-88cb-11f41ecbbf6b",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "e460f576-a0d5-43d6-96ac-231749c99cce",
+        "charge_key": "673bf962-30f3-40ce-81e9-236b3a0e1385",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "e5708e1e-b250-40cd-8137-586fd6738e55",
+        "charge_key": "e5ee68a3-fb87-4f97-a8c5-452f26d7cfdd",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "e68aa179-a30e-432c-94b4-b4252cc76592",
+        "charge_key": "ae4ec8f5-3086-4dfc-8c8f-277225d2c018",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "e68c6f0d-7979-41a3-afaf-2539658d93e5",
+        "charge_key": "fcf53491-559d-4aec-8dec-1994c2041f9e",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "e7906422-d673-4c07-905b-2597d4fb6902",
+        "charge_key": "77c46ff5-530c-4f1c-a5bc-ef5cbff3b9bd",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "e9271424-7cd5-4bba-b87d-db77cc38df22",
+        "charge_key": "e2474370-cb5b-45ef-86b3-432ee499e17f",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "ea664249-5c53-4a59-875a-6f425639212e",
+        "charge_key": "155fd41a-1049-4e6a-9f4c-231432031bb1",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "ec0805bf-614b-4449-ab42-c52e760eb732",
+        "charge_key": "b0a55558-b0c6-448c-951e-16bc1935cf06",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "ec11ef49-5436-4ddf-875b-a21b699a7f45",
+        "charge_key": "54804630-6aba-480c-b6fe-6e898a769b7e",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "eecf95fb-3730-48e7-89c4-2f5c27d510e4",
+        "charge_key": "4181af0e-cd09-4802-b9b2-91d1aff8afa5",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "ef4ab888-4dfe-4223-8021-6a3b64ab9db4",
+        "charge_key": "30337992-2ae6-4fdc-901c-c0c370acffdc",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "f02dd2b4-9a01-4c10-9a09-ed414ee6afa3",
+        "charge_key": "1fb5da53-83ac-4e9a-be98-73d674d46c83",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "f03dea43-fb77-4255-aa0e-ffb03a9d7cd1",
+        "charge_key": "eb6af6e7-d53b-4a59-954f-0be2b6d5c4bf",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "f15add4f-d017-4a09-8c5f-f4eb00538f63",
+        "charge_key": "f425324e-6a9a-486f-bcee-8534e7498369",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "f1acbd5f-7651-44c9-b3ec-672efa3f4af8",
+        "charge_key": "9aa628b3-092c-4c2a-87d8-41f9f32a31c5",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "f27ed281-592e-4ebd-89e3-027822a71de9",
+        "charge_key": "2fb23357-b7dd-44d4-b4d2-3ab8f4cbecc8",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "f35145df-758f-4910-b9f5-1d8a1eaa8d87",
+        "charge_key": "a572148c-4127-4dc0-a927-235dd7c4dc71",
+        "state": "PAYMENT_PAID",
+        "fence": 1,
+        "lease_owner": null
+      },
+      {
+        "id": "f5f79a80-4b53-4ad5-bea7-8d7bcec0ba5e",
+        "charge_key": "7eb2b680-7e7b-4b6c-9cb3-bbc707c222e6",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "faf3d95b-8574-42fb-aa85-16181e104b68",
+        "charge_key": "2f41ac05-c7e1-4b2a-b0c3-e9e77da2569e",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      },
+      {
+        "id": "fe18d201-7d9a-4296-9b24-3788e8339c34",
+        "charge_key": "895791ef-20c9-4a87-848c-673a02ea799d",
+        "state": "PAYMENT_PENDING",
+        "fence": 0,
+        "lease_owner": null
+      }
+    ],
+    "upstream_ips_before_kill": [
+      "172.27.0.4",
+      "172.27.0.5"
+    ],
+    "checkpoint": {
+      "observed_at": "2026-12-05T03:37:02.10044+00:00",
+      "reserved": 0
+    },
+    "elapsed_seconds": 359.691538,
+    "outcomes_before_replica_restart": {
+      "PAYMENT_DECLINED": 30,
+      "CONFIRMED": 169
+    },
+    "same_charge_key": 199,
+    "higher_fence": 199,
+    "victim_running_at_checkpoint": "false"
+  },
+  "ambiguous_sagas": 31,
+  "replay": {
+    "sample": 500,
+    "matches": 500,
+    "before": {
+      "reservations": 706,
+      "orders": 706,
+      "sagas": 706,
+      "claims": 5706,
+      "provider": {
+        "PAID": 583,
+        "DECLINED": 123
+      },
+      "inventory": {
+        "skus": 50,
+        "warehouses": 5,
+        "stores": 200,
+        "positions": 347,
+        "stocked_nodes": 130,
+        "stocked_stores": 125,
+        "initial": 1200,
+        "available": 91,
+        "safety": 25,
+        "reserved": 0,
+        "sold": 1109
+      }
+    },
+    "after": {
+      "reservations": 706,
+      "orders": 706,
+      "sagas": 706,
+      "claims": 5706,
+      "provider": {
+        "PAID": 583,
+        "DECLINED": 123
+      },
+      "inventory": {
+        "skus": 50,
+        "warehouses": 5,
+        "stores": 200,
+        "positions": 347,
+        "stocked_nodes": 130,
+        "stocked_stores": 125,
+        "initial": 1200,
+        "available": 91,
+        "safety": 25,
+        "reserved": 0,
+        "sold": 1109
+      }
+    },
+    "endpoints": {
+      "/reservations": 438,
+      "/checkout": 62
+    }
+  },
+  "duration_including_checkpoint_and_replay": 396.10900000005495
+}

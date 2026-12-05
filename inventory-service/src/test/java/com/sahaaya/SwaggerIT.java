@@ -39,6 +39,7 @@ class SwaggerIT {
             .andExpect(content().contentType("application/json"))
             .andExpect(jsonPath("$.openapi").value("3.1.0"))
             .andExpect(jsonPath("$.info.title").value(containsString("Sahaaya")))
+            .andExpect(jsonPath("$.servers[0].url").value("/"))
             .andExpect(jsonPath("$.info.version").value("0.1.0"))
             .andExpect(jsonPath("$.paths['/reservations']").exists())
             .andExpect(jsonPath("$.paths['/checkout']").exists())

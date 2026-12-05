@@ -1,0 +1,3147 @@
+{
+  "summary": {
+    "reservations": 0,
+    "orders": 0,
+    "sagas": 0,
+    "claims": 0,
+    "provider": {},
+    "inventory": {
+      "skus": 50,
+      "warehouses": 5,
+      "stores": 200,
+      "positions": 347,
+      "stocked_nodes": 130,
+      "stocked_stores": 125,
+      "initial": 1200,
+      "available": 1200,
+      "safety": 25,
+      "reserved": 0,
+      "sold": 0
+    }
+  },
+  "positions": [
+    {
+      "sku_id": 10001,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10001,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10001,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10001,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10001,
+      "node_id": 20005,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10001,
+      "node_id": 30008,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10001,
+      "node_id": 30021,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10002,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10002,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10002,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10002,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10002,
+      "node_id": 20005,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10002,
+      "node_id": 30015,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10002,
+      "node_id": 30028,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10003,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10003,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10003,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10003,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10003,
+      "node_id": 20005,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10003,
+      "node_id": 30022,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10003,
+      "node_id": 30035,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10004,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10004,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10004,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10004,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10004,
+      "node_id": 20005,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10004,
+      "node_id": 30029,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10004,
+      "node_id": 30042,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10005,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10005,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10005,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10005,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10005,
+      "node_id": 20005,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10005,
+      "node_id": 30036,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10005,
+      "node_id": 30049,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10006,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10006,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10006,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10006,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10006,
+      "node_id": 20005,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10006,
+      "node_id": 30043,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10006,
+      "node_id": 30056,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10007,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10007,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10007,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10007,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10007,
+      "node_id": 20005,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10007,
+      "node_id": 30050,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10007,
+      "node_id": 30063,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10008,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10008,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10008,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10008,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10008,
+      "node_id": 20005,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10008,
+      "node_id": 30057,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10008,
+      "node_id": 30070,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10009,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10009,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10009,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10009,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10009,
+      "node_id": 20005,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10009,
+      "node_id": 30064,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10009,
+      "node_id": 30077,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10010,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10010,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10010,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10010,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10010,
+      "node_id": 20005,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10010,
+      "node_id": 30071,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10010,
+      "node_id": 30084,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10011,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10011,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10011,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10011,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10011,
+      "node_id": 30078,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10011,
+      "node_id": 30091,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10011,
+      "node_id": 30104,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10012,
+      "node_id": 20001,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10012,
+      "node_id": 20002,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10012,
+      "node_id": 20003,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10012,
+      "node_id": 20004,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10012,
+      "node_id": 20005,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10012,
+      "node_id": 30085,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10012,
+      "node_id": 30098,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10012,
+      "node_id": 30111,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10013,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10013,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10013,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10013,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10013,
+      "node_id": 30092,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10013,
+      "node_id": 30105,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10013,
+      "node_id": 30118,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10014,
+      "node_id": 20001,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10014,
+      "node_id": 20002,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10014,
+      "node_id": 20003,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10014,
+      "node_id": 20004,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10014,
+      "node_id": 20005,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10014,
+      "node_id": 30099,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10014,
+      "node_id": 30112,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10014,
+      "node_id": 30125,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10015,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10015,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10015,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10015,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10015,
+      "node_id": 30106,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10015,
+      "node_id": 30119,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10015,
+      "node_id": 30132,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10016,
+      "node_id": 20001,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10016,
+      "node_id": 20002,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10016,
+      "node_id": 20003,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10016,
+      "node_id": 20004,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10016,
+      "node_id": 20005,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10016,
+      "node_id": 30113,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10016,
+      "node_id": 30126,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10016,
+      "node_id": 30139,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10017,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10017,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10017,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10017,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10017,
+      "node_id": 30120,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10017,
+      "node_id": 30133,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10017,
+      "node_id": 30146,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10018,
+      "node_id": 20001,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10018,
+      "node_id": 20002,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10018,
+      "node_id": 20003,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10018,
+      "node_id": 20004,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10018,
+      "node_id": 20005,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10018,
+      "node_id": 30127,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10018,
+      "node_id": 30140,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10018,
+      "node_id": 30153,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10019,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10019,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10019,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10019,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10019,
+      "node_id": 30134,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10019,
+      "node_id": 30147,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10019,
+      "node_id": 30160,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10020,
+      "node_id": 20001,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10020,
+      "node_id": 20002,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10020,
+      "node_id": 20003,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10020,
+      "node_id": 20004,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10020,
+      "node_id": 20005,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10020,
+      "node_id": 30141,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10020,
+      "node_id": 30154,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10020,
+      "node_id": 30167,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10021,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10021,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10021,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10021,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10021,
+      "node_id": 30148,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10021,
+      "node_id": 30161,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10021,
+      "node_id": 30174,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10022,
+      "node_id": 20001,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10022,
+      "node_id": 20002,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10022,
+      "node_id": 20003,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10022,
+      "node_id": 20004,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10022,
+      "node_id": 20005,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10022,
+      "node_id": 30155,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10022,
+      "node_id": 30168,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10022,
+      "node_id": 30181,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10023,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10023,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10023,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10023,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10023,
+      "node_id": 30162,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10023,
+      "node_id": 30175,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10023,
+      "node_id": 30188,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10024,
+      "node_id": 20001,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10024,
+      "node_id": 20002,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10024,
+      "node_id": 20003,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10024,
+      "node_id": 20004,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10024,
+      "node_id": 20005,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10024,
+      "node_id": 30169,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10024,
+      "node_id": 30182,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10024,
+      "node_id": 30195,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10025,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 1
+    },
+    {
+      "sku_id": 10025,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10025,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10025,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10025,
+      "node_id": 30002,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10025,
+      "node_id": 30176,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10025,
+      "node_id": 30189,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10026,
+      "node_id": 20001,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10026,
+      "node_id": 20002,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10026,
+      "node_id": 20003,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10026,
+      "node_id": 20004,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10026,
+      "node_id": 20005,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10026,
+      "node_id": 30009,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10026,
+      "node_id": 30183,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10026,
+      "node_id": 30196,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10027,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10027,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10027,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10027,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10027,
+      "node_id": 30003,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10027,
+      "node_id": 30016,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10027,
+      "node_id": 30190,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10028,
+      "node_id": 20001,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10028,
+      "node_id": 20002,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10028,
+      "node_id": 20003,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10028,
+      "node_id": 20004,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10028,
+      "node_id": 20005,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10028,
+      "node_id": 30010,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10028,
+      "node_id": 30023,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10028,
+      "node_id": 30197,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10029,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10029,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10029,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10029,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10029,
+      "node_id": 30004,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10029,
+      "node_id": 30017,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10029,
+      "node_id": 30030,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10030,
+      "node_id": 20001,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10030,
+      "node_id": 20002,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10030,
+      "node_id": 20003,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10030,
+      "node_id": 20004,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10030,
+      "node_id": 20005,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10030,
+      "node_id": 30011,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10030,
+      "node_id": 30024,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10030,
+      "node_id": 30037,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10031,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10031,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10031,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10031,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10031,
+      "node_id": 30018,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10031,
+      "node_id": 30031,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10031,
+      "node_id": 30044,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10032,
+      "node_id": 20001,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10032,
+      "node_id": 20002,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10032,
+      "node_id": 20003,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10032,
+      "node_id": 20004,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10032,
+      "node_id": 20005,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10032,
+      "node_id": 30025,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10032,
+      "node_id": 30038,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10032,
+      "node_id": 30051,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10033,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10033,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10033,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10033,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10033,
+      "node_id": 30032,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10033,
+      "node_id": 30045,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10033,
+      "node_id": 30058,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10034,
+      "node_id": 20001,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10034,
+      "node_id": 20002,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10034,
+      "node_id": 20003,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10034,
+      "node_id": 20004,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10034,
+      "node_id": 20005,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10034,
+      "node_id": 30039,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10034,
+      "node_id": 30052,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10034,
+      "node_id": 30065,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10035,
+      "node_id": 20001,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10035,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10035,
+      "node_id": 20003,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10035,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10035,
+      "node_id": 30046,
+      "initial_quantity": 2,
+      "available_quantity": 2,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10035,
+      "node_id": 30059,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10035,
+      "node_id": 30072,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10036,
+      "node_id": 20001,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10036,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10036,
+      "node_id": 20003,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10036,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10036,
+      "node_id": 30053,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10036,
+      "node_id": 30066,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10037,
+      "node_id": 20001,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10037,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10037,
+      "node_id": 20003,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10037,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10037,
+      "node_id": 30060,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10037,
+      "node_id": 30073,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10038,
+      "node_id": 20001,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10038,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10038,
+      "node_id": 20003,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10038,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10038,
+      "node_id": 30067,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10038,
+      "node_id": 30080,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10039,
+      "node_id": 20001,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10039,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10039,
+      "node_id": 20003,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10039,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10039,
+      "node_id": 30074,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10039,
+      "node_id": 30087,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10040,
+      "node_id": 20001,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10040,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10040,
+      "node_id": 20003,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10040,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10040,
+      "node_id": 30081,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10040,
+      "node_id": 30094,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10041,
+      "node_id": 20001,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10041,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10041,
+      "node_id": 20003,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10041,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10041,
+      "node_id": 30088,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10041,
+      "node_id": 30101,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10042,
+      "node_id": 20001,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10042,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10042,
+      "node_id": 20003,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10042,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10042,
+      "node_id": 30095,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10042,
+      "node_id": 30108,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10043,
+      "node_id": 20001,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10043,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10043,
+      "node_id": 20003,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10043,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10043,
+      "node_id": 30102,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10043,
+      "node_id": 30115,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10044,
+      "node_id": 20001,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10044,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10044,
+      "node_id": 20003,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10044,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10044,
+      "node_id": 30109,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10044,
+      "node_id": 30122,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10045,
+      "node_id": 20001,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10045,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10045,
+      "node_id": 20003,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10045,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10045,
+      "node_id": 30116,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10045,
+      "node_id": 30129,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10046,
+      "node_id": 20001,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10046,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10046,
+      "node_id": 20003,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10046,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10046,
+      "node_id": 30123,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10046,
+      "node_id": 30136,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10047,
+      "node_id": 20001,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10047,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10047,
+      "node_id": 20003,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10047,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10047,
+      "node_id": 30130,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10047,
+      "node_id": 30143,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10048,
+      "node_id": 20001,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10048,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10048,
+      "node_id": 20003,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10048,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10048,
+      "node_id": 30137,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10048,
+      "node_id": 30150,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10049,
+      "node_id": 20001,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10049,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10049,
+      "node_id": 20003,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10049,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10049,
+      "node_id": 30144,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10049,
+      "node_id": 30157,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10050,
+      "node_id": 20001,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10050,
+      "node_id": 20002,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10050,
+      "node_id": 20003,
+      "initial_quantity": 5,
+      "available_quantity": 5,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10050,
+      "node_id": 20004,
+      "initial_quantity": 4,
+      "available_quantity": 4,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10050,
+      "node_id": 30151,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    },
+    {
+      "sku_id": 10050,
+      "node_id": 30164,
+      "initial_quantity": 3,
+      "available_quantity": 3,
+      "reserved_quantity": 0,
+      "sold_quantity": 0,
+      "safety_stock": 0
+    }
+  ]
+}

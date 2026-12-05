@@ -57,8 +57,8 @@ springdoc:
     operations-sorter: alpha
     tags-sorter: alpha
   info:
-    title: "Sahaaya — Intelligent Omnichannel Fulfilment Engine"
-    description: "AI-assisted event-driven inventory reservation and intelligent fulfilment for retail flash sales"
+    title: "Sahaaya — Intelligent, Fault-Tolerant Omnichannel Fulfilment Engine"
+    description: "Inventory reservation and order fulfilment across warehouses and stores during retail flash sales"
     version: "0.1.0"
 
 sahaaya:

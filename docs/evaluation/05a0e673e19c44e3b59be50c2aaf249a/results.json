@@ -1,0 +1,1138 @@
+{
+  "run_id": "05a0e673e19c44e3b59be50c2aaf249a",
+  "project": "sahaaya-release-eval-20261205084910",
+  "configured_concurrency": 200,
+  "workflows": 5000,
+  "workload_seconds": 82.39000000001397,
+  "throughput": 60.686976574816754,
+  "peak_client_requests": {
+    "workload/reservations": 200,
+    "workload": 200,
+    "workload/checkout": 200,
+    "replay/reservations": 430,
+    "replay": 500,
+    "replay/checkout": 70
+  },
+  "metrics": {
+    "workload/reservations_calls": 5000,
+    "workload/reservations_http_201": 727,
+    "reservations_created": 727,
+    "workload/checkout_calls": 4172,
+    "workload/checkout_http_402": 117,
+    "PAYMENT_DECLINED": 117,
+    "workflows_completed": 5000,
+    "workload/checkout_http_503": 3347,
+    "workload/checkout_http_502": 100,
+    "workload/checkout_http_201": 608,
+    "confirmed": 608,
+    "workload/reservations_http_409": 4273,
+    "OUT_OF_STOCK": 4273,
+    "workload/checkout_exhausted": 2,
+    "technical_failure": 2,
+    "replay/reservations_calls": 430,
+    "replay/checkout_calls": 70,
+    "replay/checkout_http_201": 62,
+    "replay/reservations_http_409": 369,
+    "replay/reservations_http_201": 61,
+    "replay/checkout_http_402": 8
+  },
+  "latency": {
+    "workload/reservations": {
+      "p50_ms": 94.0,
+      "p95_ms": 375.0,
+      "p99_ms": 1797.0
+    },
+    "workload/checkout": {
+      "p50_ms": 2875.0,
+      "p95_ms": 3313.0,
+      "p99_ms": 3797.0
+    },
+    "workflow": {
+      "p50_ms": 110.0,
+      "p95_ms": 22984.0,
+      "p99_ms": 28907.0
+    },
+    "replay/checkout": {
+      "p50_ms": 562.0,
+      "p95_ms": 3282.0,
+      "p99_ms": 3282.0
+    },
+    "replay/reservations": {
+      "p50_ms": 562.0,
+      "p95_ms": 3282.0,
+      "p99_ms": 3282.0
+    }
+  },
+  "chaos": {
+    "replica": "inventory-service-1",
+    "container": "dfe6ba0e89e4fd0a050249ec593c9a02132fb81ec25796f9a044ba686094ee3e",
+    "terminated_at": "2026-12-05T03:22:56.834310099Z",
+    "active_sagas_before_kill": [
+      {
+        "id": "01317a0a-21ab-4ce7-b489-1e052d0139ad",
+        "charge_key": "08cbfa24-3fce-4088-9803-c378a554ca7c",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "01ccc974-c34e-4cd9-b386-d3c687caf849",
+        "charge_key": "a89c417f-9af5-4bdb-9cb3-1acdd6acefa9",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "031d4d31-af29-4aa0-802e-dbfcdba3e60f",
+        "charge_key": "5e2c1e9f-f04f-429e-9620-dbfc0517128d",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "04a2b072-c76c-423b-b304-0867e4946866",
+        "charge_key": "acf5523d-032b-42d3-9d35-97fed0df66be",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "04f20ffb-31d9-4ead-8910-0e6502cc9dcb",
+        "charge_key": "8a19541d-5a59-4c9e-b81f-9e7d1f517cbe",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "05495380-91ac-4522-80e7-92a45c02f512",
+        "charge_key": "6b81952e-add0-457e-b177-d0c43b3befc9",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "0594ce8f-175c-4d27-9a22-f35c683ae58e",
+        "charge_key": "8a79727e-d609-4a6e-88a7-4f564758507a",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "080728d0-a900-418e-bf69-10f0e3468f18",
+        "charge_key": "1b912f49-1248-477a-9feb-a81bfb06f095",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "0af5ddd2-f501-42f5-8c3d-316d9309f344",
+        "charge_key": "f43f6df0-f0fc-4ae6-b844-89234bfb6554",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "0c457836-856d-42c7-aec6-1aac40b2b0b2",
+        "charge_key": "8487e3f0-b227-44a8-90d1-1a9dca955c73",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "0c95fd77-0cfc-406d-bef6-a4361be2f574",
+        "charge_key": "b8441465-7df3-41e9-82d1-ada78e26ec85",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "0e67087a-17e1-4b3f-86a6-f3ea2cc0655f",
+        "charge_key": "03283577-7c36-42ca-b91f-1c85d4d8d436",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "0ed0d77b-5cd8-4079-b56b-e397d97bb941",
+        "charge_key": "96d51c46-9e30-4bfb-8e4a-0e69f36ea7a3",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "112aadf6-fb4c-47a6-9e89-ca6313091220",
+        "charge_key": "632a88f4-7b22-4e34-922c-12f901cd4494",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "119cf550-e5b2-40cd-a15a-281f6006b4bb",
+        "charge_key": "9b0f753f-c404-406c-b49e-0ee14ef7a896",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "141fff0f-5c3f-40bb-83f8-36a0b130613f",
+        "charge_key": "67ce5056-ce15-40d0-986b-9587538e78de",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "15328fff-de28-4a7b-84e5-e55f42ab74cb",
+        "charge_key": "2d80f13d-e129-42a6-bf5b-0f201270d4dc",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "16594ea1-08a3-49bc-a927-0226f3c90c80",
+        "charge_key": "28fdad42-eaf7-4b32-b058-37d63d201b84",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "1675cb3b-c5b2-4142-9145-35b2c6e507d0",
+        "charge_key": "99056f67-5cc0-405e-9a48-1eeb32473674",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "18b8e831-cf0b-4f32-8f48-51f91487c29b",
+        "charge_key": "ae184041-5a92-4ff2-8e13-2f7bb8c10669",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "194404c8-a6ea-4f05-8716-bdcc0777791d",
+        "charge_key": "5cb10985-1a13-4a67-8a52-f8d3feb90a15",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "1a832cf5-68fd-41d9-ae8e-39b59e022e64",
+        "charge_key": "09347e4c-bb74-4f60-92e3-ce6cd4ea742b",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "1ac6fe98-ce33-4345-9ef0-00b54f78a4f9",
+        "charge_key": "b7a69970-8b6e-41f0-8a93-536c3a6dffff",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "1b5897e4-32ed-42c5-a526-cdee7b1bdec8",
+        "charge_key": "e4254dc1-e0b5-495a-a678-42832379e6f9",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "1c64d2fa-2d12-438b-bc18-e6d33a49442f",
+        "charge_key": "bba0ac4a-0771-4c2d-8ad4-918020ee7602",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "1d89b853-fefc-4410-89c6-501b4a8c01ec",
+        "charge_key": "0d886c9f-76b0-4a4f-94d8-55150295cfaa",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "220caedf-5d9e-4e57-8e06-3249b5d66694",
+        "charge_key": "d97b9e41-0e43-498e-bad8-04bfcc26ed33",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "2312345a-0084-4848-955e-21a0409990ca",
+        "charge_key": "3fb34dfe-0a72-4233-8c25-ed044ffd25d7",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "2380cd47-dac2-41ed-a778-51ec4dfefc8f",
+        "charge_key": "9795b524-a862-42bf-9c2d-fe47a75ae8b0",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "2453c224-0f9d-4929-8a33-2980919c70d8",
+        "charge_key": "f710e09d-353c-4c59-b09e-542c01da5ce5",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "24816906-21e4-4f2a-821b-a95ee9d00ecb",
+        "charge_key": "1167932b-97c3-40f1-b1de-cc2460878b97",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "250934bd-95ef-4152-a218-474ee8c5a0ed",
+        "charge_key": "4ca6aedd-79bd-40d9-8002-0703ce45f343",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "2738cebd-f95b-4758-93a3-55e00a7dba8e",
+        "charge_key": "b00ff12b-fc8a-41af-973d-60830ba7973a",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "2739fb62-33b0-4875-b0ef-1118e7dab5bf",
+        "charge_key": "9489592f-8927-4ed7-96fe-d106be1a0841",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "27a6ccc4-2a59-4eeb-ae34-33dbbd785c35",
+        "charge_key": "3cfde3da-f9b5-49a3-8d64-d456c8949876",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "2dec49ae-78ad-4b03-8b4f-ac8791473fb4",
+        "charge_key": "4d82720a-14f4-4b0e-a8a5-be8bb28beebd",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "2ef287f0-5286-423b-93bf-8288fd963e6f",
+        "charge_key": "97d7025d-df0e-475d-b74a-d2088aee9bcf",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "2f84d4d6-073f-492a-a34b-9165f82639e8",
+        "charge_key": "49478e48-7ad2-4a4e-bd9f-356b1f206d1b",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "3452aae6-1b5f-4dd8-93af-86419ba67963",
+        "charge_key": "1d86ba8a-f1dd-45f0-822d-696ef627eeb2",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "34b10930-92e8-466d-8f5b-8100ff507af6",
+        "charge_key": "566e91d3-92f9-48b9-86d7-551ded502870",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "36599644-8115-4660-b2f7-0dbed78a69a0",
+        "charge_key": "6c7522ec-4242-4098-a2f1-09b51dc420e3",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "36e20290-4494-4d8a-a86b-4cd1bb29f06a",
+        "charge_key": "c6a6fd4d-0213-4776-bbda-587afcfac159",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "36f1e555-fc82-47c3-97ce-b00b6f2d3e1f",
+        "charge_key": "d5dd3b52-7683-4780-a05c-c45125c87dde",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "37a4defa-cac3-43cc-9e83-79dd56f774bf",
+        "charge_key": "ad57d65c-ce34-42b6-bdc2-d6ef8393af8b",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "394f36f2-f987-4719-bf1c-d1e9f218809f",
+        "charge_key": "43ab709f-7c2d-458c-97c1-5469d5177a1f",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "3c6a714b-013e-4a39-a36c-9b89ac0cd9ce",
+        "charge_key": "33debc41-e6a3-45ce-aaeb-90839bc1484e",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "3debd185-d0ea-4283-b979-e93a4c2a469b",
+        "charge_key": "e2f6124d-c214-44d7-b552-4680d744b220",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "3e6cabe4-d6be-4d90-b719-09b1cdeb175c",
+        "charge_key": "8300ee07-ab2b-4572-bea2-6039079c0358",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "3f01599f-41a9-418a-a9cb-b1c8b19a2ff6",
+        "charge_key": "11e80687-5e5d-40d6-a3e9-7ace45462a42",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "41299e25-3248-4a2e-8a54-92d1c7283105",
+        "charge_key": "0d2baa07-494f-4e06-8f69-6af281342750",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "42225dff-e7a6-4ad5-bd74-97725b190c32",
+        "charge_key": "3889f710-6b51-4653-ab89-da9998e5c434",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "43551bff-4e1a-4e74-9e24-98f3bbd4d510",
+        "charge_key": "ff85b754-e9a8-4e27-b95f-1f260ece4303",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "448c630b-68de-4312-8d03-7d55cd5a97ec",
+        "charge_key": "d804da8d-3b85-4155-99f5-5350abfd2d88",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "46697406-b21f-4bf6-8f60-64eeee9b69a1",
+        "charge_key": "100f1693-b845-41b6-9143-54852bf8ea77",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "477d50e5-d8f5-4c21-8f27-e82b6e368572",
+        "charge_key": "97f3aebb-29fe-48c9-9322-5dcbb1e269a9",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "4b28a84e-9dc2-4891-afc7-94f5e3a9ab78",
+        "charge_key": "17f1c41d-bd2e-43ed-830d-8d3b41c60b79",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "4b4300a8-c4ea-4617-9099-ed9fa5b4f50b",
+        "charge_key": "187eea4b-0481-42d5-9c2d-86c284ada92d",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "4bd56c1f-2432-4653-9e46-5cc37ada7a8d",
+        "charge_key": "cb60a93e-0964-49c4-a87e-f9009624834b",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "4e355d52-bba1-4442-a07c-aa06beb370c7",
+        "charge_key": "e8981556-8229-4cb8-a8fc-9676f9789462",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "506085fe-2035-4d03-971c-1e853706e0c3",
+        "charge_key": "fae894ab-5913-4978-a12b-4e07a73408ea",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "54ff4b54-21b2-43d2-81da-c3a10a705967",
+        "charge_key": "34ffe2a9-37ef-4a80-83e1-3ea843fad486",
+        "state": "PAYMENT_UNKNOWN"
+      },
+      {
+        "id": "55231a3d-dc3a-4492-af31-c26abcc349d0",
+        "charge_key": "20763069-e329-45f6-bbb6-b0e075e061ad",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "5593e3fb-8d05-42ef-bec4-2d37c9a5cf99",
+        "charge_key": "1961264c-c657-4dd8-a146-a03af1658f4b",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "56e3027b-142a-41e6-b7df-b24cae325b39",
+        "charge_key": "26f84c4e-5527-4c9b-8418-f2f38a046ed8",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "5733f948-b25a-4cdd-a6aa-ccdb06f5b6b1",
+        "charge_key": "1b3ae014-e85a-443e-bffe-bf7cac739d52",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "59988998-0e51-4881-bca1-366991b908be",
+        "charge_key": "0ac057fb-e61e-4837-9ba7-2c93d5ae6a32",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "59d88bba-1b71-4301-95a3-9a48f14953f1",
+        "charge_key": "64c3c294-18c4-4fe3-bda7-9b61219b4ecb",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "5b5f4138-eeeb-4688-bd55-6794178e8e08",
+        "charge_key": "de0218a7-dd20-4c2d-b432-26449630f945",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "5bbef033-0d3c-4aab-8699-5b8f8897a752",
+        "charge_key": "044cf563-b3e3-42d3-8230-71866ba782b6",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "5bd9f723-443e-4249-b017-7e3605b912fe",
+        "charge_key": "47eb2f2f-cc5c-48d1-b02f-c688b49fd995",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "5c3a8774-12a8-4712-a3cb-1766abfbd5f5",
+        "charge_key": "468d2c09-18ab-45f4-bf96-5827f72792ee",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "5d87eae2-0ab3-4542-a12f-bbf93a74dca3",
+        "charge_key": "211a8cb0-9878-49e7-82ae-d72033217c17",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "6007967d-5cc0-40cc-93ca-b66cb99eb868",
+        "charge_key": "1af91d60-1a6e-4c8c-9359-135e3fb4c3f5",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "611637b9-f9af-41e4-b9ec-813890dc42c5",
+        "charge_key": "109817fb-2c8c-461b-b0bc-16e93c64ebdd",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "61944754-8dfa-46eb-873e-61e0f4a4996d",
+        "charge_key": "29501985-b95f-465a-93d2-f2ffd8fd053a",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "61ac3699-9a65-4019-8290-eab3faa13756",
+        "charge_key": "950424cf-0969-4bbb-9041-51ac55cce996",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "6206cdd2-74a3-4f1f-8864-6d8b96014ad5",
+        "charge_key": "a0212b6a-088c-4d36-9295-3b4b98d957c9",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "620d61a5-f115-460c-840f-430b30c288da",
+        "charge_key": "9adbabfa-8f2f-4e88-ba14-713293a6025f",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "65e667cb-4102-4f1b-a556-b98b19cc28d1",
+        "charge_key": "bb643a0e-0227-4a31-a0df-5273da5495d0",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "661a380b-de95-4a56-95ae-331ef4840cce",
+        "charge_key": "407a2c35-5020-443d-bf98-448d357b63cc",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "6702be4a-853b-4f8d-b47d-32b866010381",
+        "charge_key": "5323aa19-4516-4f0a-ab6c-21027308c4a6",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "67e4b1fc-ccc1-45e4-bcf4-2540bb7341dd",
+        "charge_key": "c9f911fa-6bd2-4564-84f0-8cacc62269c1",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "6a3c1120-8ae5-4539-8d26-1c519997c258",
+        "charge_key": "c05ad396-901d-4548-8f67-657e039a4576",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "6a76a569-095c-41de-bd49-3db830c446f8",
+        "charge_key": "46d70b7c-b2e2-4013-bda6-cf1d3118e4b9",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "6ba26945-69bf-4eea-8fb8-da0dc64ff150",
+        "charge_key": "8565496e-4c46-449e-9f0e-8b38367f7159",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "6bc80ee3-a0c4-4773-aaa0-61fb86a83f43",
+        "charge_key": "a1a0f0be-1532-4f5c-9815-6274aa340ae5",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "6c963b0f-dfe8-4920-b493-f655b7631c17",
+        "charge_key": "20f709c1-f3b9-49c5-b3cd-e7fd1306cacf",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "6cf0d16c-e090-41c0-a9fb-2592a4f8404a",
+        "charge_key": "12b591e9-2c29-46d4-ae63-590518b1d117",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "713afb76-f72d-4f4f-bce6-c605f31f3fa2",
+        "charge_key": "5c4a28f3-bdf8-4140-804a-03f0c6de37d5",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "7196655d-fbd5-4f23-8a8b-605dfee00fdb",
+        "charge_key": "b8d56389-c6f5-4528-8273-e8f4aec355c8",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "72733c4f-6397-42ac-be0b-f63b18822340",
+        "charge_key": "ac8e8d62-d60f-41b4-8bb2-c8dbc48a20d6",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "78c42516-40f3-4e0e-b62e-40bfa3261b5d",
+        "charge_key": "cc6bbde9-6652-4a77-b0b8-4963d5bfdc0b",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "7a5dcd87-d49a-4b48-b41c-c6dc03f7ad4b",
+        "charge_key": "daff1d26-ba7b-497e-9d43-8d542d8973ca",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "7aa5c0c2-69c1-41b8-8a76-d4e28b748d15",
+        "charge_key": "34cf3bb8-3f54-4e42-be03-3bd39e1cd725",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "7b36da60-d467-47c7-af3a-4944cda7111d",
+        "charge_key": "bdc04b63-5485-432a-b7cb-a0bb20f0dbda",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "7be2c99e-7190-4e6d-9661-af3f6b0a5a93",
+        "charge_key": "7d25bdd6-023a-4903-b669-f05781bbab43",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "7c23661a-d7b6-4afd-a73c-ad303a3a03b8",
+        "charge_key": "a6a5b779-96cf-4205-887b-ab42ead9cd7d",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "7cd9457a-aca7-4615-aa9f-8e47dfee9459",
+        "charge_key": "c7667d27-fce3-4618-811b-182c56740d5f",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "7da91ad3-7980-49be-b701-485fb1f832ae",
+        "charge_key": "3220e050-5cde-4657-9a70-2be6a9c2239b",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "815303e3-d169-469b-95f2-23a0aa3b7149",
+        "charge_key": "95e73bab-1dd6-41d8-ac1a-4c016534857a",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "82c4d62a-cde1-4f20-86b7-973c87d07b69",
+        "charge_key": "62e9dd26-cbe1-4db9-adcb-e5137625db73",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "85e4c72e-5869-4598-9496-9ad9bea5269a",
+        "charge_key": "6e577f77-68ba-4ebd-bc70-c8780bbfdfdb",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "86dd0f45-03b5-4056-b6a4-2bd8bdf9a547",
+        "charge_key": "6f179452-edf0-42fa-abb7-7f2247f8eea5",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "87243211-c2b9-42e9-9080-cf5d6d61f549",
+        "charge_key": "7c09801a-b02b-4c9f-8b2e-527758b3485f",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "887f092b-a11b-44ee-a37d-980029b50d25",
+        "charge_key": "80840e95-12a4-4963-ada3-d6609db7a900",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "88eba0fd-7cb5-4fb5-aa4b-cca04793051c",
+        "charge_key": "1d09bb39-b6a3-49f1-a00e-dd6406e53383",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "88fdf73a-2a75-460a-91c2-775e5e946e48",
+        "charge_key": "7d6b0366-db25-4ac7-a43b-06e6e8fc8e58",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "89535080-6784-42bd-9672-3e038c89026e",
+        "charge_key": "b0acf456-af97-4848-bf7f-b9ed4b07c1a0",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "8abd9d08-eac2-4869-abe6-dddb3e6a96af",
+        "charge_key": "b0ac50ed-8fdb-443a-b1f2-985cf61dae16",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "8b240ab1-7357-4784-9182-a9c9298250f5",
+        "charge_key": "f02a83ee-e200-434c-824c-4ba1c946a750",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "8c0c5788-c6ff-4245-a940-b42995c64c23",
+        "charge_key": "c1a86713-2218-46e8-a877-f47f88412aed",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "8cc49530-e758-4364-928b-e64977461443",
+        "charge_key": "55d162fb-6c46-4c48-aea9-966d3aee00d2",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "8ecac110-d705-4679-83bb-6b4059915650",
+        "charge_key": "6691c929-553f-44c5-b6e5-76a7ed50e347",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "91f6cc57-0548-4b22-b472-d60895ad02ce",
+        "charge_key": "ded1211a-5509-4d0c-8828-eb3d4de5affe",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "936d1596-b582-4dbc-be84-2ec59d563fde",
+        "charge_key": "98ce1513-15a6-4606-9ec5-997dff34f527",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "93c2c107-f8e0-48b3-a933-168caefb54c5",
+        "charge_key": "6f66b0bb-512d-4e16-87c2-b5f27821d2a0",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "93e4f3c3-8e9a-4fe2-9d6a-8eb118bb6cf8",
+        "charge_key": "4f7d8c43-a6fe-49d1-b039-974ef0d6c08c",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "9503931e-aa84-4668-ac89-0131ec8d7217",
+        "charge_key": "b7dec933-b732-47d0-ad47-a8013ba1671b",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "9512694b-eb90-4501-82c5-d99d82bcb0a3",
+        "charge_key": "c1f6770b-f795-4e20-b6ae-300e46893d68",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "963d8bc7-d9f1-4abf-81de-83a1f20e268b",
+        "charge_key": "de108a68-ab60-4505-812b-4796c205bb65",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "9ac393a2-6428-45a3-9667-6c236c7cbd6c",
+        "charge_key": "9b35ef0c-bb25-4f81-9c5f-b4b46b7d9d3b",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "9b95343d-0f3e-4d96-9320-45c65bb54121",
+        "charge_key": "ef043962-88df-4d0e-9e55-91133f7e551d",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "9c148e11-5ba2-457c-a42e-9fe6c895dd43",
+        "charge_key": "b315f0ac-516c-41b1-acec-001d5b1155e7",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "9d743629-b2bd-4d8c-8e9c-f089425d2914",
+        "charge_key": "99f69574-c653-4d5e-8605-44faa76d1fa5",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "9e4f0a18-7e53-42d3-aaf6-f6da73069aae",
+        "charge_key": "9068c4ca-678d-4bb9-8773-cc034f1326d4",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "a0d226b2-21d8-44c1-887c-a53b553ba452",
+        "charge_key": "7059f74b-35ab-40cc-ba92-dca7bbadf526",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "a0d3abb8-48bc-4402-af7e-7dca97a50dd6",
+        "charge_key": "1f5af626-5b65-4148-9032-cb1048775cce",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "a3628f5a-8b91-4137-80e2-5c96cd201d4b",
+        "charge_key": "33867e2a-4ed0-4734-9c32-5565ee62efc0",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "a8673f98-3f3d-4eff-bddf-86354d5a4a9d",
+        "charge_key": "6c5e65b6-cbec-4f6a-b65d-e386734b2acd",
+        "state": "PAYMENT_UNKNOWN"
+      },
+      {
+        "id": "a9067c57-6e87-4705-8a0b-0769579a60d1",
+        "charge_key": "355693bd-f2b0-4d95-adfb-93545ef755ec",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "abf6a66a-f3c5-4864-a503-1b6771509afe",
+        "charge_key": "fc23a3bd-5794-4beb-a3b1-5790bb0660e7",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "ae41eaae-9df3-42cd-a22a-c61bdce599b9",
+        "charge_key": "0c9d1f59-ed6c-43ae-9bb7-116c765ba326",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "b0439312-aff1-4f17-80a8-1ead7e4e983f",
+        "charge_key": "6d2b1195-063e-40d7-ad73-ba677f541551",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "b1b78c0a-9ea4-496d-bcf0-69d0c8f8ebfa",
+        "charge_key": "3061c9c4-73d3-4d82-9f52-892d3f4623d4",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "b2d6644f-773e-4719-83d2-84e2db1846f9",
+        "charge_key": "1712ae4e-6357-42d8-b339-84eaedcfd4d5",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "b3471d4b-a69b-40be-950e-7bfb1b79c11d",
+        "charge_key": "84240505-d974-40a7-9057-0f972b6bb1dc",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "b3c26d86-7ad7-4816-900e-55c533174e51",
+        "charge_key": "8d6c4629-d055-477f-ace9-de7bcc0d358f",
+        "state": "PAYMENT_UNKNOWN"
+      },
+      {
+        "id": "b3c65886-4ea3-4d77-a2e5-03ee4e4ffe7a",
+        "charge_key": "b4901ee4-23b1-4eff-896d-e25df20bd1d9",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "b45dfd05-a481-4e4c-b896-63b38c66d8ad",
+        "charge_key": "243c5bae-6246-456d-89cf-54b510780997",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "b5863003-5b4d-4e6f-a2cc-96d3bab4babf",
+        "charge_key": "cfd1069f-bb07-4295-8d16-dc4c791ea1c4",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "b59c0a70-1648-44a4-bf70-b9fb3f95b3c3",
+        "charge_key": "c5338f25-b5fc-43c9-ae37-e0b06ed8fe39",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "b8e32ffa-472e-4e3b-a92d-142b5af2a8e8",
+        "charge_key": "8fa45538-daa3-4c59-bca4-19be16693932",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "ba24ac65-57de-4576-9f13-660f9782ed6f",
+        "charge_key": "8d874cd4-61f8-4503-9ec9-158d8ec886b7",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "ba7f3b31-5ac5-4ea6-8138-8caea2346d9e",
+        "charge_key": "82550d58-f5e2-428d-b1ad-3f48efa73b42",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "badb4d58-ffde-4f2e-8d35-88d621d737ba",
+        "charge_key": "9b98d71f-9051-4719-9c3f-d90a2778b9a1",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "bcbebaac-8ad1-48f4-892e-8c6189068417",
+        "charge_key": "c5fce376-12a8-4ecd-8709-88799da8b608",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "bd063445-1fc9-496c-b7ac-3482d0f2b96b",
+        "charge_key": "3b11213d-f0ff-4fc8-bf7d-7decacb442b3",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "bddd2f86-a8f1-4cdc-8dd2-6bc67f705ff6",
+        "charge_key": "815d51e2-c70e-478b-8a1c-2c6d4b69e610",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "bff25695-98a2-4812-a651-05bb665202a8",
+        "charge_key": "808de8a0-53fd-4f97-9216-873d3fd88cfa",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "c026fcbb-8f4e-4c50-a7c4-3be8fa9e16b2",
+        "charge_key": "32fefb38-8f78-47da-a0cf-ed0c2b6db49e",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "c06b4edd-35d7-48a3-875e-a0f2d1f7011b",
+        "charge_key": "de487794-9a77-43af-8e99-92d2f33dc4e0",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "c4578e61-0947-462a-934c-b81194d3537b",
+        "charge_key": "690995c0-345e-4739-8f8b-b8c5608b8cd0",
+        "state": "PAYMENT_UNKNOWN"
+      },
+      {
+        "id": "c4b59ddb-2245-42de-b78a-8c8a57317393",
+        "charge_key": "cddee987-c696-4da3-b802-97b2d6893180",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "c539bf97-6ff4-4888-9487-f892a034aa5f",
+        "charge_key": "d5b0eee4-43eb-4f48-b7c6-bb68762c0e13",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "c543c159-6a2a-4ab0-a912-5b797026d1ba",
+        "charge_key": "a29517c3-6f2b-4d41-9f9f-6ef66ea9d4e8",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "c546c480-dac3-4b04-a0b5-9661dcb1752a",
+        "charge_key": "344f7fd6-6f06-4be0-990d-9d7880408420",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "c8fcd3b7-685f-4657-b85b-6d02f796d741",
+        "charge_key": "359b4571-4222-42f5-8679-60a403893761",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "c9c1ac21-b8f4-4257-a6cd-54773e3fb664",
+        "charge_key": "2da39454-2849-4948-a8a2-f77d964aca43",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "ca19b2f6-8bde-4248-ae95-9c670608a1d5",
+        "charge_key": "6e0b1126-9fae-429a-b7f9-8f99218f3055",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "cb02b72f-b196-41f9-8086-3afe2ecad8d6",
+        "charge_key": "172275ad-b6d3-4627-85ed-d835b018faee",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "ce167233-bfb0-4c51-b86a-6b9d6c7a84ea",
+        "charge_key": "0936d16f-68aa-4e93-b544-05fde7ed67da",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "ce52eae5-1510-4ec2-bb6b-facbd1e1987a",
+        "charge_key": "69f58eb9-0eda-4b2e-9368-8b48c455c660",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "d2cbe0f7-521c-42a1-aeaf-7dae430bbf71",
+        "charge_key": "be0781cf-a001-4b2c-9975-a6927f62f0de",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "d5bc3d10-191d-49ea-bab7-2f9c49f0e933",
+        "charge_key": "873490fb-57dc-4c7d-a329-1f46782f5521",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "d68b5878-037f-4103-bd8d-a68a62aa8316",
+        "charge_key": "ac137d13-9de6-49ae-9be2-9adb04880938",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "d846068d-ee08-40a5-8388-5329ac001fba",
+        "charge_key": "952c5226-dd09-42fc-9121-02ef71bdf1fa",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "d91ab841-b525-4432-9b76-f7ebc03c2ff3",
+        "charge_key": "d07f3549-7b04-4a5c-947d-43c0ab1b825d",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "d9c59b32-58bf-412d-be7d-af7aae56832b",
+        "charge_key": "810c6999-acb2-4480-93fa-c7944acabea0",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "dcb85112-28ea-4f52-a95a-5df1dfc2fae7",
+        "charge_key": "07e3c856-52e0-421c-bde3-50a67ed8248a",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "dd5382f1-c0de-4089-99fe-eb7172656f50",
+        "charge_key": "f57d305a-2786-41d4-9a66-db3283a00c09",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "ddc396e8-b111-442d-a31b-cac489877236",
+        "charge_key": "732656d5-06d4-421d-902d-6a861b4a5fd6",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "de0be37d-9c5e-481d-9b03-03d0776484d3",
+        "charge_key": "f87b77f0-8b44-4954-9aad-b528eb2bf938",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "e16135d1-00f4-4f7d-aa25-1e7d5ed79b71",
+        "charge_key": "cdb12d3c-a1a6-4b14-ae51-d93f34a9947e",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "e409530d-7a2d-4cb9-8a45-eb55d72fa9f8",
+        "charge_key": "5ec46029-724e-43d1-a1cf-0978bc3fa4ea",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "e4b7f9d9-3ea0-4686-b70e-b5b4f867669a",
+        "charge_key": "ce98e0b0-b689-444d-b659-ab048e17bd53",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "e4ec586a-82e8-4ebb-85c7-d109738fc83a",
+        "charge_key": "fa108fac-1a40-4472-87e6-2a5b4b14caf6",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "e6ec85eb-0485-4805-93bd-3faafa0ef786",
+        "charge_key": "d8df52b5-61a7-4b98-87d1-2ef80f7fe455",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "e7bb6338-e6c2-4618-bf41-a296ed7364b1",
+        "charge_key": "46b7d042-35d9-4615-8a03-dc950de2489c",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "e8b51433-12b9-4786-a2fa-45d9ed91238f",
+        "charge_key": "2213aefa-b70f-4919-bf80-5116686d0e5f",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "e9b14eda-77e9-493e-81e6-3b3cf3df7804",
+        "charge_key": "480030d4-6f41-473d-8e39-f76e292abd30",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "e9c2326b-b7e9-42dc-a532-f9e9b0c357e8",
+        "charge_key": "e42bd5b7-d201-437e-bc89-28cd5857d115",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "eb06313d-6ab0-4e9c-b5f1-be862ae143ed",
+        "charge_key": "8d205ad7-af2f-4fc1-8202-96274f46fcff",
+        "state": "PAYMENT_UNKNOWN"
+      },
+      {
+        "id": "ec809fef-4527-4d07-b754-b31b22afa85f",
+        "charge_key": "0103999a-f512-44d7-a839-51c026a0828f",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "ec882e8e-1bbb-45ec-9c82-b245b0f01621",
+        "charge_key": "b6d7de8a-a056-47f4-8917-aee933fb9450",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "ecef2629-0d5e-49c1-8fea-2e5a24d396d1",
+        "charge_key": "ee98d761-796a-4b52-ae3f-c2f588af4944",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "ee1e641e-a299-4894-b570-12d36448ef71",
+        "charge_key": "6fe377ab-6686-4286-b6e9-88b52e51a73c",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "ef82936e-7de3-46f6-aca5-cc11590fdda1",
+        "charge_key": "48df4360-0542-4988-bab9-f1766cbddf47",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "efe87028-5c6b-4329-8b30-5c9df7a8d317",
+        "charge_key": "fe1d5241-675a-4961-89e9-b123c70861e2",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "f3aa1cd9-42b5-41d4-baff-82afaf545225",
+        "charge_key": "58b0bb13-2620-46d2-aee6-d16ee0b5298d",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "f408c145-9ded-4754-928d-938ce065f5b6",
+        "charge_key": "8d25cc5c-ff9c-4e30-95d6-2b8ccd8aee8f",
+        "state": "PAYMENT_UNKNOWN"
+      },
+      {
+        "id": "f44fd60e-1675-440e-be54-4f4cc8d0d6dc",
+        "charge_key": "83956905-604d-4a98-890c-b04d502aedd8",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "f4d35d3d-f944-472d-ad1d-41475ce616c6",
+        "charge_key": "18ceae29-ad83-46a5-a43d-221caa48e0b8",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "f6d2bc87-060c-46b6-b4ca-f0b428988eca",
+        "charge_key": "969a2a3e-8b3a-4701-a98c-e7993d6896f3",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "f8bcddb2-8cf6-49eb-a27a-a38ded24c40d",
+        "charge_key": "6ec452f7-3acb-4b02-8c23-a72b6dea1b8d",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "f9cb4a0e-d4bb-45fc-a661-8f99e9dabb13",
+        "charge_key": "3f27602c-45bd-4591-abad-c5aec54722c7",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "fbab0b56-0684-4a12-8796-a5b308ca9ddd",
+        "charge_key": "f59fd9a9-22e0-4a75-ba79-7c56515f5f68",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "fbb4f7f6-73b7-4100-92ec-1fcba02e856c",
+        "charge_key": "6fa975c6-c259-4782-9d94-b6732ae93761",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "fe67df7b-42fb-4be2-90c4-eb814cb32898",
+        "charge_key": "f11795d4-37ae-4015-951d-901a15a7da0c",
+        "state": "PAYMENT_PENDING"
+      },
+      {
+        "id": "fea6fe8f-374b-4ac4-a4fe-f1186c896803",
+        "charge_key": "4357bc53-dc1a-44c5-919c-ad18b3374f64",
+        "state": "PAYMENT_PAID"
+      },
+      {
+        "id": "ffa77bdf-0dc1-4d12-90f9-1510dc4df49c",
+        "charge_key": "e796c1fe-4787-4bfe-8e35-05efa5299a72",
+        "state": "PAYMENT_PENDING"
+      }
+    ],
+    "upstream_ips_before_kill": [
+      "172.24.0.4",
+      "172.24.0.5"
+    ],
+    "checkpoint": {
+      "observed_at": "2026-12-05T03:28:57.423724+00:00",
+      "reserved": 0
+    },
+    "elapsed_seconds": 360.589414
+  },
+  "ambiguous_sagas": 40,
+  "replay": {
+    "sample": 500,
+    "matches": 500,
+    "before": {
+      "reservations": 727,
+      "orders": 727,
+      "sagas": 727,
+      "claims": 5727,
+      "provider": {
+        "DECLINED": 117,
+        "PAID": 610
+      },
+      "inventory": {
+        "skus": 50,
+        "warehouses": 5,
+        "stores": 200,
+        "positions": 347,
+        "stocked_nodes": 130,
+        "stocked_stores": 125,
+        "initial": 1200,
+        "available": 32,
+        "safety": 25,
+        "reserved": 0,
+        "sold": 1168
+      }
+    },
+    "after": {
+      "reservations": 727,
+      "orders": 727,
+      "sagas": 727,
+      "claims": 5727,
+      "provider": {
+        "DECLINED": 117,
+        "PAID": 610
+      },
+      "inventory": {
+        "skus": 50,
+        "warehouses": 5,
+        "stores": 200,
+        "positions": 347,
+        "stocked_nodes": 130,
+        "stocked_stores": 125,
+        "initial": 1200,
+        "available": 32,
+        "safety": 25,
+        "reserved": 0,
+        "sold": 1168
+      }
+    },
+    "endpoints": {
+      "/reservations": 430,
+      "/checkout": 70
+    }
+  },
+  "duration_including_checkpoint_and_replay": 378.0470000000205
+}

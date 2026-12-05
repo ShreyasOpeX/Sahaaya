@@ -1,0 +1,44 @@
+{
+  "project": "sahaaya-release-eval-20261205090000",
+  "inventory": {
+    "skus": 50,
+    "warehouses": 5,
+    "stores": 200,
+    "positions": 347,
+    "stocked_nodes": 130,
+    "stocked_stores": 125,
+    "initial": 1200,
+    "available": 91,
+    "safety": 25,
+    "reserved": 0,
+    "sold": 1109
+  },
+  "violations": {
+    "stock_balance": 0,
+    "negative_stock": 0,
+    "safety_stock": 0,
+    "active_ownership": 0,
+    "sold_ownership": 0,
+    "terminal_lifecycle": 0,
+    "duplicate_orders": 0,
+    "unfinished_claims": 0,
+    "successful_checkout_responses": 0,
+    "orphan_ownership_lines": 0,
+    "orphan_order_lines": 0,
+    "unresolved_orders": 0,
+    "unresolved_stock": 0,
+    "cart_coverage": 0,
+    "duplicate_charge_keys": 0,
+    "duplicate_full_refunds": 0,
+    "unowned_receipts": 0,
+    "payment_mismatches": 0
+  },
+  "provider_receipts": {
+    "PAID": 583,
+    "DECLINED": 123
+  },
+  "saga_states": {
+    "PAYMENT_DECLINED": 123,
+    "CONFIRMED": 583
+  }
+}

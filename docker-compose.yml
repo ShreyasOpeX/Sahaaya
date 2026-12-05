@@ -98,7 +98,7 @@ services:
     ports:
       - "127.0.0.1:${APP_PORT:-8080}:8080"
     healthcheck:
-      test: ["CMD", "nc", "-z", "inventory-service-1", "8080"]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/actuator/health/readiness"]
       interval: 5s
       timeout: 3s
       retries: 3
