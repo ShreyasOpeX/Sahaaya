@@ -10,7 +10,7 @@ Thousands of shoppers can compete for the last unit while store staff need stock
 
 ## Real-world demonstration scenario
 
-The assessment simulates a sudden surge in demand for essential goods across five warehouses and 200 registered stores. Stores protect part of their inventory for local shoppers. Product identity, prices, stock positions and allocation rules are modelled as general-purpose retail data. This is a local assessment deployment.
+The assessment simulates a sudden surge in demand for essential goods across five warehouses and 200 registered stores. The engine supports per-node safety floors to protect inventory from online sales; the synthetic fixture protects 25 units. Product identity, prices, stock positions and allocation rules are modelled as general-purpose retail data. This is a local assessment deployment.
 
 ## Solution overview
 
@@ -123,7 +123,7 @@ NGINX listens on loopback port 8080. PostgreSQL defaults to loopback port 15432.
 
 ## Swagger UI and API walkthrough
 
-Open [Swagger UI](http://localhost:8080/swagger-ui/index.html) or the [OpenAPI JSON](http://localhost:8080/v3/api-docs). With a seeded assessment catalogue:
+Open [Swagger UI](http://localhost:8080/swagger-ui/index.html) or the [OpenAPI JSON](http://localhost:8080/v3/api-docs). With a seeded assessment catalogue (see the next section; use the actual configured proxy port):
 
 1. POST `/reservations` with `Idempotency-Key` and `{"lines":[{"skuId":10001,"quantity":1}]}`. A successful hold returns 201 and a reservation ID.
 2. GET `/reservations/{id}` for current eligibility. A hold past its deadline may still await release.
@@ -143,11 +143,29 @@ docker compose up --build -d --wait
 .\harness\assessment\run-full-assessment.ps1 -Chaos
 ```
 
-The runner sends checkout immediately after a successful reservation. It captures a database snapshot, uses fresh keys, kills one isolated replica while checkout is active, checks inventory six minutes later, replays a random sample and verifies durable effects. For the separate checkout contention test, start another empty project on free ports and run `python harness/assessment/checkout_burst.py`. The burst uses 5,000 distinct checkout keys against 50 real held reservations. Leave both project volumes intact to inspect the evidence.
+The runner sends checkout immediately after a successful reservation. It captures a database snapshot, uses fresh keys, kills one isolated replica while checkout is active, checks inventory six minutes later, replays a random sample and verifies durable effects.
+
+For the combined checkout burst, create a **different** empty project with free ports using the setup above, then run:
+
+```powershell
+.\harness\assessment\run-full-assessment.ps1 -Workflows 5000 -Concurrency 5000 -CheckoutBurst -Chaos
+```
+
+This prepares 1,175 genuine one-unit holds and launches 5,000 distinct checkout keys across them. Ownership conflicts are expected. The standalone historical contention experiment used 50 holds; its results are preserved separately. The module `checkout_burst.py` is called by the runner, not a standalone executable. Preserve the project volumes for evidence inspection. To inspect a seeded catalogue in Swagger without running load, use `reset-dataset.ps1` once in a fresh dedicated project and open Swagger on that project's configured APP_PORT.
 
 ## Actual verification results
 
-The clean Maven verification passed 52 integration tests. The release report records workload, crash and replay measurements. [Release report](docs/final-implementation-report.md)
+The local clean Maven verification was reported as 52 passing integration tests.
+
+| Experiment | Observed result |
+|---|---|
+| Two-wave purchase workload | 5,000 workflows in 52.70 s; peak 200 transmitted outstanding requests; 706 reservations, 583 confirmed, 123 declined, 4,294 out of stock; independent checks found zero violations. |
+| Dedicated checkout contention | 5,000 simultaneously outstanding transmitted requests; 44 confirmed, 6 declined, 4,950 ownership conflicts; independent checks found zero violations. |
+| Combined checkout burst | 5,000 checkout tasks; peak 4,967 transmitted outstanding; 961 confirmed, 214 declined, 3,825 ownership conflicts; 12,742 checkout calls including retries. |
+| Combined replica recovery | 1,097 active sagas at SIGKILL; all reached terminal states with stable charge keys before restart. At 360.585 seconds, reserved stock, stock imbalances and safety-floor violations were all zero. |
+| Combined replay | 500/500 original checkout replies matched; measured business effects unchanged. |
+
+The combined run's final independent payment/inventory checker report is not present in the repository; it is **unverified** until recovered from the preserved local deployment. The exact 5,000 transmitted-request peak was measured in the dedicated contention experiment, not in the combined burst. A prior two-wave run exhausted two client retry budgets; its durable orders nevertheless reached terminal states. The repeat did not report exhausted clients. [Release report and evidence](docs/final-implementation-report.md)
 
 ## Allocation benchmark
 

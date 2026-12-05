@@ -151,6 +151,7 @@ class Evaluation:
             point = await asyncio.to_thread(db.checkpoint, killed_at)
             self.kill["checkpoint"] = point
             self.kill["elapsed_seconds"] = (datetime.fromisoformat(point["observed_at"]) - killed_at).total_seconds()
+            (self.output_path / "checkpoint.json").write_text(json.dumps(dict(point, elapsed_seconds=self.kill["elapsed_seconds"], termination=finish), indent=2))
             original = {r["id"]: r for r in active}
             current = [r for r in db.rows("select id,charge_key,state,fence from checkout_saga") if r["id"] in original]
             self.kill["outcomes_before_replica_restart"] = dict(Counter(r["state"] for r in current))
@@ -167,6 +168,7 @@ class Evaluation:
             raise ValueError("Assessment requires a freshly seeded empty deployment")
         prefix = self.a.output_dir / self.run_id
         prefix.mkdir(parents=True)
+        self.output_path = prefix
         (prefix / "initial.json").write_text(json.dumps(dict(summary=initial, positions=db.rows(
             "select * from inventory order by sku_id,node_id")), indent=2))
         # Observe actual payment uncertainty, including short-lived transitions between polls.
@@ -227,6 +229,8 @@ class Evaluation:
             print(prefix, "matches", matches, "violations", sum(invariants["violations"].values()), flush=True)
             return (not any(invariants["violations"].values()) and matches == self.a.replays and before == after and not self.count["technical_failure"]
                     and (not chaos or (self.kill["checkpoint"]["reserved"] == 0
+                         and self.kill["checkpoint"]["imbalances"] == 0
+                         and self.kill["checkpoint"]["floor_violations"] == 0
                          and 360 <= self.kill["elapsed_seconds"] <= 365
                          and self.kill["victim_running_at_checkpoint"] == "false"
                          and self.kill["same_charge_key"] == len(self.kill["active_sagas_before_kill"])

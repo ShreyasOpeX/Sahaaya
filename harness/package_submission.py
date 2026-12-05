@@ -18,18 +18,22 @@ def release_files():
         "docs/evaluation/release-verification.json",
         "docs/evaluation/checkout-burst.json")}
     release = json.loads((ROOT / "docs/evaluation/release-verification.json").read_text())
-    for run in (release["full_run"], release["combined_run"]):
-        if not re.fullmatch("[a-f0-9]{32}", run):
-            raise ValueError("Invalid evidence directory")
-        for name in ("initial.json", "workload.json", "results.json", "invariants.json", "replay.json"):
-            paths.add(ROOT / "docs/evaluation" / run / name)
-    paths.add(ROOT / "docs/evaluation" / release["combined_run"] / "checkpoint.json")
+    evidence_root = ROOT / "docs/evaluation"
+    for name in release["evidence_files"]:
+        if not re.fullmatch(r"(?:[a-f0-9]{32}/)?[a-z-]+\.json", name):
+            raise ValueError(f"Invalid evidence path: {name}")
+        paths.add(evidence_root / name)
+    recovered = evidence_root / release["optional_recovered_evidence"]
+    if not recovered.resolve().is_relative_to(evidence_root.resolve()):
+        raise ValueError("Invalid recovered evidence path")
+    if recovered.is_file():
+        paths.add(recovered)
     for directory in ("inventory-service/src", "harness"):
         for file in (ROOT / directory).rglob("*"):
             if file.is_file() and not any(part.startswith(".") or part in (
                     "target", "venv", "__pycache__", "node_modules") for part in file.relative_to(ROOT).parts):
                 if file.name == "Dockerfile" or file.suffix in {
-                        ".java", ".yml", ".properties", ".sql", ".py", ".ps1", ".md"} or file.name == "requirements.txt":
+                        ".java", ".yml", ".yaml", ".properties", ".sql", ".py", ".ps1", ".md"} or file.name == "requirements.txt":
                     paths.add(file)
     for path in sorted(paths):
         if not path.resolve().is_relative_to(ROOT) or not path.is_file() or path.is_symlink():

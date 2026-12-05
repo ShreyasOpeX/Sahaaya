@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "full_run": "ffec8f31c5824a719cde005e38cf1a38",
+  "combined_run": "28c480db31584d7ab4a310d2920e4270",
+  "initial_run": "05a0e673e19c44e3b59be50c2aaf249a",
+  "combined_independent_invariants": "UNVERIFIED: report absent from remote; recover from preserved local project",
+  "evidence_files": [
+    "checkout-burst.json",
+    "05a0e673e19c44e3b59be50c2aaf249a/initial.json",
+    "05a0e673e19c44e3b59be50c2aaf249a/results.json",
+    "05a0e673e19c44e3b59be50c2aaf249a/invariants.json",
+    "ffec8f31c5824a719cde005e38cf1a38/initial.json",
+    "ffec8f31c5824a719cde005e38cf1a38/workload.json",
+    "ffec8f31c5824a719cde005e38cf1a38/results.json",
+    "ffec8f31c5824a719cde005e38cf1a38/invariants.json",
+    "ffec8f31c5824a719cde005e38cf1a38/replay.json",
+    "28c480db31584d7ab4a310d2920e4270/initial.json",
+    "28c480db31584d7ab4a310d2920e4270/workload.json",
+    "28c480db31584d7ab4a310d2920e4270/results.json",
+    "28c480db31584d7ab4a310d2920e4270/replay.json",
+    "28c480db31584d7ab4a310d2920e4270/checkpoint.json"
+  ],
+  "optional_recovered_evidence": "28c480db31584d7ab4a310d2920e4270/invariants.json",
+  "notes": [
+    "Dedicated contention peak 5000 transmitted outstanding; combined peak 4967 transmitted outstanding and 5000 client checkout tasks.",
+    "Use combined checkpoint.json at 360.584705 seconds, not the early embedded snapshot.",
+    "Do not infer independent combined-run invariants from another run."
+  ]
+}
